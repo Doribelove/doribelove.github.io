@@ -2,6 +2,7 @@ export const updatedOn = '2026.12.09';
 export const contributionsAsOf = '2026.12.09';
 export const contributionArchive = '/evidence/contributions-20261209.json';
 export const github = 'https://github.com/Doribelove';
+export const resumePdf = '/YongQi-Li-Robotics-Resume.pdf';
 export const email = 'doribelove@gmail.com';
 
 export const contributions = [

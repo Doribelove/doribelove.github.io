@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Download } from 'lucide-react';
 import PrintButton from '../components/PrintButton';
-import { contributionProjectCount, contributions, contributionsAsOf, email, github, representativeContributions } from '../content';
+import { contributionProjectCount, contributions, contributionsAsOf, email, github, representativeContributions, resumePdf } from '../content';
 import { brightProject } from '../featured';
 import { publications } from '../publications';
 import styles from './resume.module.css';
@@ -113,6 +113,7 @@ export default function Resume() {
     <main className={styles.canvas}>
       <nav className={styles.toolbar} aria-label="简历操作">
         <Link href="/"><ArrowLeft size={15} aria-hidden="true" /> 返回个人主页</Link>
+        <a href={resumePdf} download><Download size={15} aria-hidden="true" /> 下载简历 PDF</a>
         <PrintButton />
       </nav>
       <article className={styles.paper}>

@@ -2,7 +2,7 @@
 
 **直接打开网页简历：[https://doribelove.github.io/](https://doribelove.github.io/)**
 
-- [简历版 / 打印或保存为 PDF](https://doribelove.github.io/resume/)
+- [下载简历 PDF](https://doribelove.github.io/YongQi-Li-Robotics-Resume.pdf) · [打印简历](https://doribelove.github.io/resume/)
 - [项目图文与视频](https://doribelove.github.io/projects/)
 - [论文与作者稿下载](https://doribelove.github.io/#publications)
 - [GitHub 个人资料](https://github.com/Doribelove)
@@ -14,7 +14,7 @@
 
 网页发布在 **doribelove.github.io**。GitHub 仓库页面用于查看源代码。
 
-手机或电脑都可以直接打开网站地址。需要文件版时，进入“简历版”，点击“打印 / 保存 PDF”，选择“另存为 PDF”。建议使用 A4，关闭打印页眉和页脚。
+点击首页的“下载简历 PDF”可保存两页 A4 简历。需要纸质版时，进入“打印简历”。
 
 ## 本地预览
 

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, FileText, GitBranch, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download, FileText, GitBranch, Mail } from 'lucide-react';
 import { brightProject, featuredProjects } from './featured';
 import BrightDemos from './bright-demos';
 import { publications } from './publications';
@@ -12,6 +12,7 @@ import {
   email,
   github,
   representativeContributions,
+  resumePdf,
   skills,
   updatedOn,
 } from './content';
@@ -67,6 +68,10 @@ export default function Home() {
               <a href={'mailto:' + email}>
                 <Mail size={16} aria-hidden="true" />
                 {email}
+              </a>
+              <a href={resumePdf} download>
+                <Download size={16} aria-hidden="true" />
+                下载简历 PDF
               </a>
               <Link href="/resume/">
                 <FileText size={16} aria-hidden="true" />
