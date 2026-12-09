@@ -6,9 +6,9 @@
 - [项目图文与视频](https://doribelove.github.io/projects/)
 - [论文与作者稿下载](https://doribelove.github.io/#publications)
 - [GitHub 个人资料](https://github.com/Doribelove)
-- [三层全局路径规划器与分层对照](https://doribelove.github.io/projects/#layered-planner)
+- [三层全局路径规划器与地库路线](https://doribelove.github.io/projects/#layered-planner)
 
-这是一份中文在线简历与项目作品集，包括两篇论文、八项核心完整项目、机场实车测试、无人机自主作业、双臂魔方复原、BRIGHT 双臂折巾与积木分拣、规划性能对照、39 项上游已合并贡献、技术能力和联系方式。路径规划实验更新于 2026-11-25。开源贡献统计截至 2026-12-09，覆盖 14 个上游开源项目。代表性贡献包括 ROS / rosdistro 依赖校验与 Jazzy 控制器源码收录、Robotics Toolbox 轨迹计算与 SpatialMath 几何运算修复。
+这是一份中文在线简历与项目作品集，包括两篇论文、七项核心完整项目、机场与厂区清扫、无人机自主作业、双臂魔方复原，以及 BRIGHT 实机与 WALL-OSS-0.5 仿真演示、39 项上游已合并贡献、技术能力和联系方式。开源贡献统计截至 2026-12-09，覆盖 14 个上游开源项目。代表性贡献包括 ROS / rosdistro 依赖校验与 Jazzy 控制器源码收录、Robotics Toolbox 轨迹计算与 SpatialMath 几何运算修复。
 
 ## 如何查看
 
@@ -40,7 +40,7 @@ npm run build
 ## 内容维护
 
 - `app/content.ts`：联系方式、已合并贡献和技术能力。
-- `app/page.tsx`：主页结构与十图规划性能对照。
+- `app/page.tsx`：主页项目简介、代表作品和开源贡献。
 - `app/featured.tsx`、`app/projects/page.tsx`：核心完整项目、图文和演示。
 - `app/autolabor-demos.tsx`：净途智行的语义导航与多场景覆盖视频。
 - `app/airport-demos.tsx`：2026 年 10 月机场回收、避障实车视频与同步数据回放。
@@ -50,8 +50,6 @@ npm run build
 - `public/papers/`：期刊作者稿及首页。
 - `public/media/`：来自项目仓库与挑战杯材料的精选媒体。
 - `public/evidence/contributions-20261209.json`：39 项上游已合并 PR 的贡献详情。
-- `app/planner.ts` 保存十图静态规划的汇总指标。
-- `app/components/Benchmark.tsx` 提供耗时和内存的交互对照。
 - `app/resume/page.tsx`：适合打印的简历版。
 
 新增贡献时同步更新 PR 链接、合并日期与贡献统计。

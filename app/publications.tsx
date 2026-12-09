@@ -31,7 +31,7 @@ export const publications = [
     status: '《系统工程与电子技术》· 已录用',
     role: '第一作者',
     summary:
-      '融合改进 Hybrid A*、Reeds-Shepp 曲线、加入加加速度约束的 TEB 局部规划与 PID 跟踪校正，在 ROS move_base 框架下完成分层路径规划。Autolabor M2 实物实验中，相比 A* + TEB，避障成功率由 70% 提升至 90%，线速度标准差降低约 38%（每组 10 次实验）。',
+      '在 ROS move_base 中结合 Hybrid A*、Reeds–Shepp 曲线、带加加速度约束的 TEB 局部规划与 PID 跟踪校正，为机场无人车生成平滑路径，并在 Autolabor M2 实车上验证避障和轨迹跟踪。',
     links: [
       {
         name: '作者稿 PDF',

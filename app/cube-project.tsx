@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import styles from './cube-project.module.css';
 
 const detailPhotos = [
-  { src: 'cube-dual-arm-assembly.jpg', width: 4624, height: 3468, caption: '双臂执行机构：夹爪、旋转轴与机架装配。' },
+  { src: 'cube-dual-arm-assembly.jpg', width: 4624, height: 3468, caption: '夹爪、旋转轴与双臂机架的装配位置。' },
   { src: 'cube-gripper-linkage.jpg', width: 3468, height: 4624, caption: '夹爪连杆与魔方接触结构细节。' },
   { src: 'cube-vision-grip.jpg', width: 4624, height: 2608, caption: '相机与夹持机构的协同布局。' },
   { src: 'cube-arm-cad.png', width: 1748, height: 1018, caption: '双臂与夹爪的结构建模及尺寸设计。' },
@@ -12,33 +12,25 @@ const detailPhotos = [
 const testVideos = [
   { file: 'cube-dual-arm-turns', title: '双臂协同转面', description: '双臂交替夹持与转腕，连续执行魔方转面动作。', width: 1280, height: 720 },
   { file: 'cube-gripper-demo', title: '夹爪转动与取放', description: '近距离展示魔方放入、夹爪旋转与完成后的取回。', width: 1280, height: 720 },
-  { file: 'cube-bench-test', title: '整机实测与计时', description: '展示工作台上的上料、双臂运行、魔方取回与计时器。', width: 960, height: 544 },
+  { file: 'cube-bench-test', title: '工作台整机复原', description: '将打乱的魔方放入夹具，双臂完成转面后取回魔方。', width: 960, height: 544 },
 ];
 
 export default function CubeProject() {
   return (
     <section className="work-section" id="cube">
       <div className="work-heading">
-        <span className="eyebrow">04 / 视觉识别 · 双臂协同</span>
         <h2>魔方机器人 · 双臂视觉复原</h2>
         <p>Python / OpenCV · Two-Phase · ODrive / Arduino</p>
       </div>
       <p className="work-lead">
-        构建从四路图像采集、六面颜色识别、复原公式求解到双臂执行的完整系统。
-        通过机械代价优化重排动作，将求解公式转换为双腕转动与夹爪协同指令，
-        完成 7 秒识别、解算与实体魔方还原。
+        将打乱的魔方放入夹具，四路相机读取六面颜色，Two-Phase 算法求出复原步骤。系统按机械动作代价安排转面和换手顺序，驱动双腕与夹爪复原实体魔方。
       </p>
-      <div className="work-stats">
-        <div><strong>7 s</strong><span>识别 + 解算 + 成功还原</span></div>
-        <div><strong>二等奖</strong><span>国家级 · 2024 年中国高校智能机器人创意大赛</span></div>
-        <div><strong>9 / 55</strong><span>比赛总排名</span></div>
-      </div>
       <h3 className="demo-section-title" id="cube-gallery">实物与结构</h3>
       <figure className="work-photo">
         <a href="/media/cube-hardware-overview.jpg" target="_blank" rel="noreferrer">
           <Image unoptimized src="/media/cube-hardware-overview.jpg" width={4624} height={3468} alt="魔方机器人整机结构，包含双臂夹爪、相机与驱动控制模块" loading="lazy" />
         </a>
-        <figcaption>整机结构与硬件集成：双臂夹爪、相机与驱动控制。</figcaption>
+        <figcaption>整机上的左右夹爪、视觉相机和电机驱动模块。</figcaption>
       </figure>
       <div className={`work-gallery ${styles.gallery}`}>
         {detailPhotos.map((photo) => (
@@ -53,7 +45,7 @@ export default function CubeProject() {
       <div className="work-gallery">
         <div className="work-text-card">
           <h3>视觉识别与求解</h3>
-          <p>四路摄像头同步采集六个面，OpenCV 根据采样点与颜色阈值生成 54 位状态字符串；Two-Phase 求解复原公式，再根据机械执行代价优化动作顺序。</p>
+          <p>OpenCV 从相机图像中提取色块，用颜色阈值将六面编码为求解器可读取的魔方状态。</p>
         </div>
         <div className="work-text-card">
           <h3>双臂与夹爪控制</h3>
@@ -85,7 +77,7 @@ export default function CubeProject() {
           浏览器不支持视频播放，请使用下方视频链接。
         </video>
         <figcaption>
-          比赛获奖与多轮实体复原演示 · 完整视频 1 分 10 秒。
+          比赛现场的实体魔方复原与获奖片段。
           <a href="/media/cube-demo.mp4" download>下载视频 ↗</a>
           <a href="https://www.bilibili.com/video/BV1haNg6fE5s/" target="_blank" rel="noreferrer">B 站原视频 ↗</a>
         </figcaption>

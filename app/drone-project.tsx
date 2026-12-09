@@ -5,7 +5,6 @@ export default function DroneProject() {
   return (
     <section className="work-section" id="drone" aria-labelledby="drone-title">
       <div className="work-heading">
-        <span className="eyebrow">03 / 无人机 · 2022.04–2024.10</span>
         <h2 id="drone-title">多旋翼无人机 · 自主导航与视觉抓取</h2>
         <p>PX4 / MAVROS / ROS · NVIDIA Jetson · EGO-Planner / YOLOv8 / 视觉伺服</p>
       </div>
@@ -15,11 +14,6 @@ export default function DroneProject() {
         获 2024 年第四届四川省大学生未来飞行器挑战赛实践类一等奖，
         并完成电子科技大学“科研育人”翱翔计划优秀 A 结题。
       </p>
-      <div className="work-stats">
-        <div><strong>&gt;1.5 kg</strong><span>平台有效载荷</span></div>
-        <div><strong>&gt;20 min</strong><span>飞行续航</span></div>
-        <div><strong>一等奖</strong><span>2024 年四川省未来飞行器挑战赛 · 实践类</span></div>
-      </div>
       <h3 className="demo-section-title">实物平台</h3>
       <figure className="work-photo">
         <Image
@@ -30,7 +24,7 @@ export default function DroneProject() {
           height={3060}
           loading="lazy"
         />
-        <figcaption>自研四旋翼平台：飞控、机载计算与前向视觉设备集成。</figcaption>
+        <figcaption>自研四旋翼平台搭载飞控、机载计算机和前向视觉设备。</figcaption>
       </figure>
       <div className={`work-gallery three ${styles.gallery}`}>
         <figure className="work-photo">
@@ -88,30 +82,12 @@ export default function DroneProject() {
           <p><strong>自主抓取项目队长 · 2024.08–2024.10</strong></p>
           <p>
             修改并部署 EGO-Planner，结合 YOLOv8 目标检测完成在线轨迹规划。
-            开发视觉伺服，引导无人机识别柱面 QR 码并靠近目标；
+            通过视觉伺服引导无人机识别柱面 QR 码并靠近目标，
             设计机械舵机抓取结构与投放逻辑，联动飞控、机载计算和末端机构完成自主作业。
           </p>
         </div>
       </div>
-      <h3 className="demo-section-title">自主作业流程</h3>
-      <div className="work-gallery three">
-        <div className="work-text-card">
-          <h3>01 · 感知与导航</h3>
-          <p>YOLOv8 提供目标检测结果，EGO-Planner 生成障碍环境中的飞行轨迹，通过 ROS 与 MAVROS 衔接 PX4 执行。</p>
-        </div>
-        <div className="work-text-card">
-          <h3>02 · 识别与靠近</h3>
-          <p>识别柱面 QR 码，通过视觉伺服将图像观测转为飞行调整，引导平台靠近作业目标。</p>
-        </div>
-        <div className="work-text-card">
-          <h3>03 · 抓取与投放</h3>
-          <p>控制机械舵机执行抓取，将飞行任务与末端动作衔接，完成物资自主抓取和定点投放。</p>
-        </div>
-      </div>
-      <h3 className="demo-section-title" id="drone-field">实机测试 · 三角形目标识别与悬停</h3>
-      <p className="work-lead">
-        室内实机测试，展示三角形目标识别、悬停与位置调整。
-      </p>
+      <h3 className="demo-section-title" id="drone-field">室内实机 · 三角形标记与悬停</h3>
       <figure className={`work-video ${styles.flightVideo}`}>
         <video controls playsInline preload="none" width={720} height={1280} poster="/media/drone-indoor-visual-flight-poster.jpg" aria-label="无人机实机测试：三角形目标识别、悬停与位置调整">
           <source src="/media/drone-indoor-visual-flight.mp4" type="video/mp4" />
@@ -119,7 +95,7 @@ export default function DroneProject() {
           浏览器不支持视频播放，请使用下方视频链接。
         </video>
         <figcaption>
-          三角形目标识别、悬停与位置调整 · 15 秒实机演示。
+          无人机在红色三角形标记上方悬停并调整位置。
           <a href="/media/drone-indoor-visual-flight.mp4" download>下载视频 ↗</a>
         </figcaption>
       </figure>
@@ -135,7 +111,7 @@ export default function DroneProject() {
           浏览器不支持视频播放，请使用下方视频链接。
         </video>
         <figcaption>
-          起飞、穿越门框与地面标记识别 · ROS / RflySim · 55 秒原速演示。
+          ROS / RflySim 中的起飞、穿越门框与地面标记识别。
           <a href="/media/drone-simulation.mp4" download>下载视频 ↗</a>
         </figcaption>
       </figure>

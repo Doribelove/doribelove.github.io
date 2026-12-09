@@ -1,8 +1,8 @@
 const demoGroups = [
   {
     id: 'semantics',
-    title: '场景语义导航',
-    description: '在三维场景中展示通行规则与车辆路径、速度和启停状态的联动。',
+    title: '道路通行规则 · 三维场景演示',
+    description: '车辆遇到斑马线时减速，根据红绿灯启停，并沿道路右侧行驶。',
     layout: 'landscape',
     demos: [
       {
@@ -25,7 +25,7 @@ const demoGroups = [
   {
     id: 'scenes',
     title: '多场景覆盖规划',
-    description: '联动展示全局地图、覆盖轨迹、车体多视角与清扫进度。',
+    description: '厂区、停车场和商场布局中的清扫路径，可对照全局地图与车体视角查看。',
     layout: 'portrait',
     demos: [
       {

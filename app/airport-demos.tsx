@@ -1,13 +1,13 @@
 const airportVideos = [
   {
     file: 'autolabor-airport-day',
-    title: '白天机坪 · 回收测试',
-    description: '航站楼前的实车行进与回收测试，展示重新装配后的车辆及清扫机构。',
+    title: '白天机坪 · 异物回收',
+    description: '车辆沿航站楼前的机坪行进，使用底盘清扫机构回收异物。',
   },
   {
     file: 'autolabor-airport-dusk',
-    title: '黄昏机坪 · 回收测试',
-    description: '黄昏光照下的机坪测试，展示车辆接近作业位置与转向过程。',
+    title: '黄昏机坪 · 接近作业位置',
+    description: '在黄昏光照下，车辆接近作业位置并调整朝向。',
   },
   {
     file: 'autolabor-airport-obstacle',

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import PrintButton from '../components/PrintButton';
 import { contributionProjectCount, contributions, contributionsAsOf, email, github, representativeContributions } from '../content';
-import { planner } from '../planner';
+import { brightProject } from '../featured';
 import { publications } from '../publications';
 import styles from './resume.module.css';
 
@@ -27,35 +27,35 @@ type Project = {
 
 const robotics: Project[] = [
   {
-    id: 'bright',
-    title: 'BRIGHT 具亮计划 · 双臂折巾与积木分拣',
-    context: '黑客松团队项目 · WALL-X 双臂控制',
-    description: '双臂在真机上将方巾连续对折两次，再由右爪将方巾放入收纳框。',
-    result: '在混色积木中挑出两块红色积木放入黄碗，再将一块蓝色积木放入绿碗。',
-    links: [['实机演示', portfolio + '/projects/#bright'], ['源码', 'https://github.com/Doribelove/Bright-xr']],
+    id: brightProject.id,
+    title: brightProject.name,
+    context: '具亮计划黑客松 · WALL-X / Isaac Sim',
+    description: '在具亮计划黑客松现场，团队用双臂将方巾折叠入框。分拣混色积木时，双臂将红色积木放入黄碗、蓝色积木放入绿碗。',
+    result: brightProject.simulation.summary,
+    links: [['实机演示', portfolio + '/projects/#bright'], ['实机源码', brightProject.href], ['仿真演示', portfolio + '/projects/#wall-x'], ['仿真源码', brightProject.simulation.href]],
   },
   {
     id: 'autolabor',
     title: '净途智行 · 机场无人清扫车',
     context: '地平线挑战杯 · 项目负责人 · J6M / Jetson AGX',
-    description: '集成 FAST-LIO / GNSS 定位、三路环视感知、Hybrid A* / TEB 规控和清扫执行。接入本地 Qwen 8B 与 Qt，将自然语言指令拆解为清扫任务。',
-    result: '在机场机坪与滑行道的四时段测试中完成 24 次异物回收、12 次避障。覆盖测试区域为 160 m²，覆盖率达 98.0%。',
-    links: [['整车细节', portfolio + '/projects/#autolabor-hardware'], ['机场测试', portfolio + '/projects/#autolabor-field'], ['源码', 'https://github.com/Doribelove/autolabor-robot-nav/tree/robot_j6m_ws']],
+    description: '带队集成定位、异物识别与清扫机构。车端 Qwen 解析清扫指令，J6M 结合 FAST-LIO / GNSS 定位，使用条带覆盖规划、Hybrid A* 和 TEB 控制车辆转场与避障。',
+    result: '团队在机场机坪和滑行道验证异物回收与避障，在校园道路联调导航。在工业厂区、地下停车场与商场场景中演示沿通道清扫、转弯换行和区域覆盖。',
+    links: [['机场实测', portfolio + '/projects/#autolabor-field'], ['场景演示', portfolio + '/projects/#autolabor-demos'], ['整车细节', portfolio + '/projects/#autolabor-hardware'], ['源码', 'https://github.com/Doribelove/autolabor-robot-nav/tree/robot_j6m_ws']],
   },
   {
     id: 'layered-planner',
     title: '三层全局路径规划器',
     context: 'ROS 2 / Nav2 · C++ / Python',
-    description: '按道路拓扑选择通道，在通道内搜索参考路径，通行条件变化时用增量 D* 更新。用三次 B 样条平滑路径，校验车体通行空间、转弯曲率与交通规则。',
-    result: `10 张地图、100 个固定任务各运行三轮，300 次静态规划全部成功。地图与服务就绪后，请求耗时中位数 ${planner.medianSeconds} s，P95 为 ${planner.p95Seconds} s，进程树峰值内存中位数 ${planner.medianPeakMiB} MiB。`,
-    links: [['性能对照', portfolio + '/#experiments']],
+    description: '根据道路拓扑与通行规则选取通道，搜索参考路径。通道受阻时，用增量 D* 更新路线。',
+    result: '用三次 B 样条平滑路径，并结合车体尺寸、转弯曲率和 Nav2 代价地图校验路线能否通行。',
+    links: [['规划演示', portfolio + '/projects/#layered-planner'], ['源码', 'https://github.com/Doribelove/pudu_robot_ws']],
   },
   {
     id: 'cube',
     title: '双臂魔方机器人',
     context: 'OpenCV · Two-Phase · ODrive / Arduino',
-    description: '用四路相机识别六面 54 个色块，将 Two-Phase 解法转换为双腕转动和夹爪换手动作。',
-    result: '7 秒完成识别、求解与实体复原。获 2024 年第七届中国高校智能机器人创意大赛国家级二等奖，排名 9/55。',
+    description: '用多视角相机识别魔方各面的颜色，将 Two-Phase 解法转换为双腕转动和夹爪换手动作，在真机上复原魔方。',
+    result: '获第七届中国高校智能机器人创意大赛国家级二等奖。',
     links: [['源码', 'https://github.com/Doribelove/robot_mofang']],
   },
   {
@@ -63,7 +63,7 @@ const robotics: Project[] = [
     title: '多旋翼飞行平台与视觉抓取',
     context: '平台副队长 / 抓取项目队长 · 2022–2024',
     description: '主导机体结构、动力与供电设计，集成 PX4、MAVROS 和 Jetson。修改 EGO-Planner，结合 YOLOv8 与视觉伺服实现自主导航、柱面 QR 识别、抓取和投放。',
-    result: '飞行平台有效载荷超过 1.5 kg，续航超过 20 分钟。获 2024 年四川省未来飞行器挑战赛实践类一等奖及“翱翔计划”优秀 A 结题。',
+    result: '获四川省未来飞行器挑战赛实践类一等奖，入选“翱翔计划”并以优秀 A 结题。',
   },
 ];
 
@@ -77,19 +77,11 @@ const embodied: Project[] = [
     links: [['源码', 'https://github.com/Doribelove/robot_arm-main']],
   },
   {
-    id: 'wall-x',
-    title: 'WALL-OSS-0.5 · 双臂 USB 插接',
-    context: 'Isaac Sim 仿真 · EX001 双臂',
-    description: '将 WALL-OSS-0.5 接入 EX001 双臂的 Isaac Sim 仿真，执行 USB 对准、插入与松手。',
-    result: '测得插入深度 9.56 mm，双臂松手后保持插接 3.20 秒。',
-    links: [['仿真源码', 'https://github.com/Doribelove/wall-x/tree/main/examples/isaac_sim']],
-  },
-  {
     id: 'huawei',
     title: '不二鸟 · 华为存储杯多模态检索问答',
     context: 'Qwen3-VL-8B · BGE-M3',
-    description: '为 PDF 文本、表格与图像建立混合检索与重排流程，将回答绑定到原始证据，支持证据不足时拒答和 HTTP 查询。',
-    result: '发布 r58 源码与问答案例。30 题本地评测中，同模型判分通过 26 题，人工核对有 25 题获原文充分支持。获华为 AI+ 致远班二等奖并完成课程结业。',
+    description: '为 PDF 文本、表格与图像建立混合检索与重排流程，支持按原文定位证据并通过 HTTP 查询。',
+    result: '公开检索服务源码与带原文出处的问答案例。获华为 AI+ 致远班二等奖并完成课程结业。',
     links: [['源码', 'https://github.com/Doribelove/huawei-storage-cup-mrag']],
   },
 ];
@@ -143,15 +135,6 @@ export default function Resume() {
           <ProjectList items={robotics} />
         </section>
 
-        <section className={styles.section}>
-          <h2>技术栈</h2>
-          <dl className={styles.stack}>
-            <dt>系统与工程</dt><dd>C++、Python、Linux、Git、pytest、CI、性能剖析</dd>
-            <dt>导航与控制</dt><dd>ROS 1 / 2、Nav2、TF、FAST-LIO、ICP、Hybrid A*、TEB、MPC、PX4 / MAVROS</dd>
-            <dt>感知与学习</dt><dd>Jetson、OpenCV、视觉伺服、Transformers、多模态 RAG</dd>
-          </dl>
-        </section>
-
         <section className={`${styles.section} ${styles.secondPage}`}>
           <h2>具身操作与多模态检索</h2>
           <ProjectList items={embodied} />
@@ -186,6 +169,14 @@ export default function Resume() {
             ))}
           </ul>
           <p className={styles.membership}>开源社区成员 · <a href="https://github.com/orgs/fossasia/people?query=Doribelove">FOSSASIA</a>、<a href="https://github.com/orgs/yfosp/people?query=Doribelove">YFOSP</a></p>
+        </section>
+        <section className={styles.section}>
+          <h2>技术栈</h2>
+          <dl className={styles.stack}>
+            <dt>系统与工程</dt><dd>C++、Python、Linux、Git、pytest、CI、性能剖析</dd>
+            <dt>导航与控制</dt><dd>ROS 1 / 2、Nav2、TF、FAST-LIO、ICP、Hybrid A*、TEB、MPC、PX4 / MAVROS</dd>
+            <dt>感知与学习</dt><dd>Jetson、OpenCV、视觉伺服、Transformers、多模态 RAG</dd>
+          </dl>
         </section>
       </article>
     </main>

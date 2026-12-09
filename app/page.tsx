@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, FileText, GitBranch, Mail } from 'lucide-react';
-import Benchmark from './components/Benchmark';
 import { brightProject, featuredProjects } from './featured';
 import BrightDemos from './bright-demos';
 import { publications } from './publications';
@@ -19,7 +18,7 @@ import {
 import styles from './profile.module.css';
 
 const highlights = ['autolabor', 'cube'];
-const projectOrder = ['piper', 'wall-x', 'layered-planner', 'drone', 'huawei'];
+const projectOrder = ['piper', 'layered-planner', 'drone', 'huawei'];
 const sectionTitle = (title: string, english: string) => (
   <h2 className={styles.heading}>
     {title}
@@ -90,11 +89,22 @@ export default function Home() {
                   <Link href="/projects/#bright">{brightProject.name}</Link>
                 </h3>
                 <a href={brightProject.href} className={styles.more}>
-                  项目源码 <ArrowUpRight size={14} aria-hidden="true" />
+                  实机源码 <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
               <p className={styles.summary}>{brightProject.summary}</p>
               <BrightDemos />
+              <div className={styles.simulation}>
+                <p className={styles.summary}>{brightProject.simulation.summary}</p>
+                <div className={styles.links}>
+                  <Link href="/projects/#wall-x">
+                    USB 插接仿真 <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                  <a href={brightProject.simulation.href}>
+                    仿真源码 <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             </article>
             <div className={styles.covers}>
               {featuredProjects
@@ -136,11 +146,12 @@ export default function Home() {
                 return (
                   <Link
                     key={id}
+                    id={id === 'layered-planner' ? 'experiments' : undefined}
                     href={'/projects/#' + id}
                     className={styles.projectRow}
                   >
                     <span>{p.name}</span>
-                    <small>{p.tags}</small>
+                    <small>{p.summary}</small>
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 );
@@ -202,25 +213,6 @@ export default function Home() {
               <a href={contributionArchive} download>
                 下载贡献明细
               </a>
-            </div>
-          </section>
-
-          <section id="experiments" className={styles.section}>
-            <div className={styles.sectionTop}>
-              {sectionTitle('规划实验', 'Benchmark')}
-            </div>
-            <div className={styles.experiment}>
-              <div>
-                <h3>三层全局路径规划器</h3>
-                <p>
-                  在 10 张地图上运行 100 个固定任务，每个任务重复 3 次。297
-                  次精确到达，另 3 次在设定的位姿容差内到达。
-                </p>
-                <Link className={styles.more} href="/projects/#layered-planner">
-                  实验设置与分层对照 <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-              <Benchmark />
             </div>
           </section>
 
