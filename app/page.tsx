@@ -1,15 +1,9 @@
 import Link from 'next/link';
-import {
-  ArrowDown,
-  ArrowUpRight,
-  FileText,
-  GitBranch,
-  Mail,
-  MoveUpRight,
-} from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, ArrowUpRight, FileText, GitBranch, Mail } from 'lucide-react';
 import Benchmark from './components/Benchmark';
-import FeaturedProjects, { featuredProjects } from './featured';
-import { Publications } from './publications';
+import { featuredProjects } from './featured';
+import { publications } from './publications';
 import {
   contributions,
   contributionsAsOf,
@@ -17,371 +11,240 @@ import {
   contributionProjectCount,
   email,
   github,
+  representativeContributions,
   skills,
   updatedOn,
 } from './content';
+import styles from './profile.module.css';
 
-function RouteDrawing() {
-  return (
-    <svg
-      viewBox="0 0 480 300"
-      className="route-drawing"
-      aria-labelledby="route-title route-description"
-    >
-      <title id="route-title">分层规划概念示意</title>
-      <desc id="route-description">
-        方块为起点，双圆为终点。灰色虚线标出参考路径，白色实线展示平滑后的运动学规划轨迹。
-      </desc>
-      <defs>
-        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path
-            d="M 24 0 L 0 0 0 24"
-            fill="none"
-            stroke="#505050"
-            strokeWidth="0.5"
-          />
-        </pattern>
-      </defs>
-      <rect width="480" height="300" fill="url(#grid)" />
-      <g fill="#303030" stroke="#616161" strokeWidth="1">
-        <rect x="62" y="49" width="96" height="65" rx="2" />
-        <rect x="218" y="138" width="64" height="96" rx="2" />
-        <rect x="340" y="57" width="76" height="54" rx="2" />
-      </g>
-      <path
-        d="M40 246 L110 246 L183 180 L183 92 L300 92 L300 253 L402 253 L441 204"
-        fill="none"
-        stroke="#c4c4c4"
-        strokeWidth="24"
-        opacity=".12"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M40 246 L110 246 L183 180 L183 92 L300 92 L300 253 L402 253 L441 204"
-        fill="none"
-        stroke="#a6a6a6"
-        strokeWidth="1"
-        strokeDasharray="3 5"
-      />
-      <path
-        d="M40 246 C98 246 111 241 139 212 L165 186 Q183 170 183 146 L183 114 Q183 92 206 92 L278 92 Q300 92 300 114 L300 227 Q300 253 325 253 L382 253 Q402 253 415 237 L441 204"
-        fill="none"
-        stroke="#f3f3f3"
-        strokeWidth="2.5"
-      />
-      <g fill="#f3f3f3">
-        <rect x="36" y="242" width="8" height="8" />
-        <circle cx="441" cy="204" r="5" />
-      </g>
-      <circle
-        cx="441"
-        cy="204"
-        r="12"
-        fill="none"
-        stroke="#f3f3f3"
-        opacity=".5"
-      />
-      <g fill="#c2c2c2" fontSize="10" fontFamily="monospace">
-        <text x="28" y="271">
-          START
-        </text>
-        <text x="425" y="181">
-          GOAL
-        </text>
-        <text x="62" y="36">
-          REGION A
-        </text>
-        <text x="341" y="44">
-          REGION B
-        </text>
-      </g>
-      <g transform="translate(300 182)">
-        <circle r="18" fill="#f3f3f3" fillOpacity=".12" />
-        <rect x="-7" y="-10" width="14" height="20" rx="3" fill="#f3f3f3" />
-        <path
-          d="M-4 0 L0 5 L4 0"
-          fill="none"
-          stroke="#202020"
-          strokeWidth="2"
-        />
-      </g>
-    </svg>
-  );
-}
+const highlights = ['autolabor', 'cube'];
+const projectOrder = ['piper', 'wall-x', 'layered-planner', 'drone', 'huawei'];
+const sectionTitle = (title: string, english: string) => (
+  <h2 className={styles.heading}>
+    {title}
+    <span lang="en">{english}</span>
+  </h2>
+);
 
 export default function Home() {
   return (
-    <>
+    <div className={styles.page} id="top">
       <a className="skip-link" href="#main">
         跳到主要内容
       </a>
-      <header className="site-header shell">
-        <a className="brand" href="#top" aria-label="YongQi Li，返回首页">
-          <span className="brand-mark">
-            D<span>.</span>
-          </span>
-          <span>
-            YONGQI LI <small>Doribelove</small>
-          </span>
-        </a>
-        <nav aria-label="页面导航">
-          <a href="#projects">项目</a>
-          <a href="#publications">论文</a>
-          <a href="#opensource">开源</a>
-          <Link href="/resume/" className="nav-resume">
-            简历版 <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
-        </nav>
-      </header>
-      <main id="main">
-        <section className="hero shell" id="top">
-          <div className="hero-copy">
-            <h1>YongQi Li</h1>
-            <p className="hero-subtitle">机器人导航与具身智能</p>
-            <p className="hero-intro">
-              电子科技大学在读学生。聚焦移动机器人导航、路径规划与工程验证，把算法接入
-              ROS
-              系统，再用固定对照、边界测试和运行记录检验结果。同时探索多模态检索问答。
+      <div className={styles.shell}>
+        <header className={styles.header}>
+          <a
+            className={styles.signature}
+            href="#top"
+            aria-label="Dori，返回页首"
+          >
+            Dori<span>.</span>
+          </a>
+          <nav aria-label="页面导航">
+            <a href="#projects">项目</a>
+            <a href="#publications">论文</a>
+            <a href="#opensource">开源</a>
+            <Link href="/resume/">
+              简历 <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </nav>
+        </header>
+        <main id="main">
+          <section className={styles.intro} aria-label="个人介绍">
+            <h1 lang="en">YongQi Li</h1>
+            <p className={styles.role}>机器人导航与具身智能</p>
+            <p className={styles.bio}>
+              我在电子科技大学研究机器人如何找到路、避开障碍、完成操作。
+              <br className={styles.desktopBreak} />
+              我把规划和控制算法部署到机场清扫车、双臂机器人和无人机上。
             </p>
-            <div className="hero-actions">
-              <Link className="button primary" href="/resume/">
-                <FileText size={17} aria-hidden="true" />
-                查看简历
-              </Link>
-              <a className="button secondary" href="#projects">
-                探索项目 <ArrowDown size={16} aria-hidden="true" />
+            <div className={styles.contacts} id="contact">
+              <a href={github}>
+                <GitBranch size={16} aria-hidden="true" />
+                GitHub
               </a>
-            </div>
-            <div className="hero-contact">
-              <a href={`mailto:${email}`}>
-                <Mail size={15} aria-hidden="true" />
+              <a href={'mailto:' + email}>
+                <Mail size={16} aria-hidden="true" />
                 {email}
               </a>
-              <a href={github} target="_blank" rel="noreferrer">
-                <GitBranch size={15} aria-hidden="true" />
-                Doribelove <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-          <figure className="hero-visual">
-            <RouteDrawing />
-            <figcaption className="visual-caption">
-              <span>分层导航示意</span>
-              <small>区域选路 → 参考路径 → 运动学规划</small>
-            </figcaption>
-          </figure>
-        </section>
-
-        <div className="fact-strip shell" aria-label="成果概览">
-          <a href="#opensource">
-            <strong>
-              {String(contributions.length).padStart(2, '0')}
-              <span> / PRs</span>
-            </strong>
-            <p>
-              上游已合并贡献 <ArrowUpRight size={15} aria-hidden="true" />
-            </p>
-          </a>
-          <a href="#publications">
-            <strong>
-              02<span> / PAPERS</span>
-            </strong>
-            <p>
-              会议与期刊论文 <ArrowUpRight size={15} aria-hidden="true" />
-            </p>
-          </a>
-          <Link href="/projects/">
-            <strong>
-              {String(featuredProjects.length).padStart(2, '0')}<span> / PROJECTS</span>
-            </strong>
-            <p>
-              核心完整项目 <ArrowUpRight size={15} aria-hidden="true" />
-            </p>
-          </Link>
-          <div className="fact-context">
-            移动机器人导航与运动规划。
-            <br />
-            多模态检索问答与开源协作。
-            <span className="mono">UPDATED {updatedOn}</span>
-          </div>
-        </div>
-
-        <section className="section shell" id="projects">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">01 / CORE PROJECTS</span>
-              <h2>核心完整项目</h2>
-            </div>
-            <p>
-              从分层规划到部署链路，
-              <br />
-              覆盖移动机器人、无人机与双臂系统。
-            </p>
-          </div>
-          <FeaturedProjects />
-        </section>
-
-        <Publications />
-
-        <section className="experiment-section" id="experiments">
-          <div className="shell experiment-grid">
-            <div className="experiment-copy">
-              <span className="eyebrow">03 / PLANNING PERFORMANCE</span>
-              <h2>静态规划的耗时与内存</h2>
-              <p>
-                在十张地图上选取 100 个固定任务，每个任务从相同起终位姿运行三轮。
-                297 次精确到达，另外 3 次在允许的位姿容差内完成。
-              </p>
-              <div className="experiment-facts">
-                <div>
-                  <strong>100 × 3</strong>
-                  <span>固定任务数 × 测试轮数</span>
-                </div>
-                <div>
-                  <strong>300/300</strong>
-                  <span>成功的规划请求</span>
-                </div>
-              </div>
-              <Link className="text-link" href="/projects/#layered-planner">
-                规划流程与分层对照 <ArrowUpRight size={16} aria-hidden="true" />
+              <Link href="/resume/">
+                <FileText size={16} aria-hidden="true" />
+                打印简历
               </Link>
             </div>
-            <Benchmark />
-          </div>
-        </section>
+          </section>
 
-        <section className="section shell" id="opensource">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">04 / OPEN SOURCE</span>
-              <h2>让修复进入上游。</h2>
+          <section id="projects" className={styles.section}>
+            <div className={styles.sectionTop}>
+              {sectionTitle('核心完整项目', 'Selected work')}
+              <Link className={styles.more} href="/projects/">
+                全部 {featuredProjects.length} 个项目{' '}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
-            <p>
-              {contributions.length} 个 PR，{contributionProjectCount}{' '}
-              个上游项目。
-              <br />
-              截至 {contributionsAsOf}，下列为最近 10 项。
-            </p>
-          </div>
-          <div className="contribution-list">
-            {contributions.slice(0, 10).map((item) => (
-              <a
-                className="contribution"
-                key={item.href}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div className="contribution-project">
-                  <span className="merge-dot" />
-                  <span>{item.project}</span>
-                </div>
-                <div className="contribution-copy">
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                </div>
-                <span className="pr-number mono">#{item.number}</span>
-                <span className="merged-label">
-                  已合并 <ArrowUpRight size={15} aria-hidden="true" />
-                </span>
-              </a>
-            ))}
-          </div>
-          <p className="scope-note">
-            <a
-              href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3ADoribelove+-user%3ADoribelove&type=pullrequests"
-              target="_blank"
-              rel="noreferrer"
-            >
-              查看全部上游合并记录 ↗
-            </a>
-            {' · '}
-            <a href={contributionArchive} download>
-              {contributions.length} 项贡献详情（JSON）
-            </a>
-          </p>
-        </section>
+            <div className={styles.covers}>
+              {featuredProjects
+                .filter((p) => highlights.includes(p.id))
+                .map((p) => (
+                  <article key={p.id}>
+                    <Link href={'/projects/#' + p.id} className={styles.cover}>
+                      <Image
+                        unoptimized
+                        src={p.image}
+                        alt={p.alt}
+                        width={960}
+                        height={540}
+                        sizes="(max-width: 700px) 100vw, 50vw"
+                      />
+                    </Link>
+                    <div className={styles.caption}>{p.category}</div>
+                    <h3 className={styles.projectTitle}>
+                      <Link href={'/projects/#' + p.id}>{p.name}</Link>
+                    </h3>
+                    <p className={styles.summary}>{p.summary}</p>
+                    <div className={styles.links}>
+                      <Link href={'/projects/#' + p.id}>
+                        实机演示 <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                      {p.href && (
+                        <a href={p.href}>
+                          源代码 <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))}
+            </div>
+            <div className={styles.catalog}>
+              {projectOrder.map((id) => {
+                const p = featuredProjects.find((project) => project.id === id);
+                if (!p) return null;
+                return (
+                  <Link
+                    key={id}
+                    href={'/projects/#' + id}
+                    className={styles.projectRow}
+                  >
+                    <span>{p.name}</span>
+                    <small>{p.tags}</small>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
 
-        <section className="skills-section shell" id="skills">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">05 / TOOLKIT</span>
-              <h2>能力来自具体实践。</h2>
+          <section id="publications" className={styles.section}>
+            <div className={styles.sectionTop}>
+              {sectionTitle('论文', 'Publications')}
             </div>
-          </div>
-          <div className="skills-grid">
-            {skills.map((item, i) => (
-              <article key={item.title}>
-                <span className="mono">0{i + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <small>{item.note}</small>
+            {publications.map((paper) => (
+              <article key={paper.id} className={styles.paper}>
+                <div className={styles.paperMeta}>
+                  <strong>{paper.status}</strong>
+                  <span>{paper.role}</span>
+                </div>
+                <div>
+                  <h3>{paper.title}</h3>
+                  <p className={styles.authors}>{paper.authors}</p>
+                  <div className={styles.links}>
+                    {paper.links.map((l) => (
+                      <a href={l.href} key={l.href}>
+                        {l.name}
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </article>
             ))}
-          </div>
-          <div className="education">
-            <div>
-              <span className="kicker">EDUCATION</span>
-              <h3>
-                电子科技大学 <span>UESTC</span>
-              </h3>
-              <p>在读学生 · 机器人、规划控制与开源软件实践</p>
-            </div>
-            <div>
-              <span className="kicker">COMMUNITY</span>
-              <p>
-                <a
-                  href="https://github.com/orgs/fossasia/people?query=Doribelove"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  FOSSASIA <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-                <a
-                  href="https://github.com/orgs/yfosp/people?query=Doribelove"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  YFOSP <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-              </p>
-              <small>公开 GitHub 组织成员</small>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="contact shell" id="contact">
-          <div>
-            <span className="eyebrow">LET’S CONNECT</span>
-            <h2>
-              一起讨论下一个
-              <br />
-              机器人问题。
-            </h2>
-          </div>
-          <div>
-            <a className="contact-email" href={`mailto:${email}`}>
-              {email}
-              <MoveUpRight size={24} aria-hidden="true" />
-            </a>
-            <div className="contact-links">
-              <Link href="/resume/">
-                简历版 / 打印 <FileText size={15} aria-hidden="true" />
-              </Link>
-              <a href={github} target="_blank" rel="noreferrer">
-                GitHub <GitBranch size={15} aria-hidden="true" />
+          <section id="opensource" className={styles.section}>
+            <div className={styles.sectionTop}>
+              {sectionTitle('开源贡献', 'Open source')}
+            </div>
+            <p className={styles.lede}>
+              截至 {contributionsAsOf}，我提交的{' '}
+              <strong>{contributions.length} 个 PR</strong> 已合并到{' '}
+              {contributionProjectCount} 个上游仓库。
+            </p>
+            <div className={styles.contributions}>
+              {representativeContributions.map((p) => (
+                <a key={p.href} href={p.href} className={styles.contribution}>
+                  <small>{p.project}</small>
+                  <span>{p.title}</span>
+                  <em>
+                    #{p.number}
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </em>
+                </a>
+              ))}
+            </div>
+            <div className={styles.links}>
+              <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3ADoribelove+-user%3ADoribelove&type=pullrequests">
+                全部已合并 PR <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a href={contributionArchive} download>
+                下载贡献明细
               </a>
             </div>
-          </div>
-        </section>
-      </main>
-      <footer className="site-footer shell">
-        <div>
-          <span>© 2026 YongQi Li / Dori</span>
+          </section>
+
+          <section id="experiments" className={styles.section}>
+            <div className={styles.sectionTop}>
+              {sectionTitle('规划实验', 'Benchmark')}
+            </div>
+            <div className={styles.experiment}>
+              <div>
+                <h3>三层全局路径规划器</h3>
+                <p>
+                  在 10 张地图上运行 100 个固定任务，每个任务重复 3 次。297
+                  次精确到达，另 3 次在设定的位姿容差内到达。
+                </p>
+                <Link className={styles.more} href="/projects/#layered-planner">
+                  实验设置与分层对照 <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+              <Benchmark />
+            </div>
+          </section>
+
+          <section id="skills" className={styles.section}>
+            <div className={styles.sectionTop}>
+              {sectionTitle('技术与经历', 'Background')}
+            </div>
+            <dl className={styles.skills}>
+              {skills.map((skill) => (
+                <div key={skill.title}>
+                  <dt>{skill.title}</dt>
+                  <dd>{skill.text}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>教育</dt>
+                <dd>电子科技大学 · 机器人导航与运动规划</dd>
+              </div>
+              <div>
+                <dt>开源社区</dt>
+                <dd className={styles.inlineLinks}>
+                  <a href="https://github.com/orgs/fossasia/people?query=Doribelove">
+                    FOSSASIA ↗
+                  </a>
+                  <a href="https://github.com/orgs/yfosp/people?query=Doribelove">
+                    YFOSP ↗
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </section>
+        </main>
+        <footer className={styles.footer}>
+          <span>YongQi Li · 更新于 {updatedOn}</span>
           <a href="#top">返回顶部 ↑</a>
-        </div>
-        <p>更新于 {updatedOn}。</p>
-      </footer>
-    </>
+        </footer>
+      </div>
+    </div>
   );
 }

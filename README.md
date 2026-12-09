@@ -8,7 +8,7 @@
 - [GitHub 个人资料](https://github.com/Doribelove)
 - [三层全局路径规划器与分层对照](https://doribelove.github.io/projects/#layered-planner)
 
-这是一份中文在线简历与项目作品集，包括两篇论文、五项核心完整项目、机场实车测试、无人机自主作业、双臂魔方演示、规划性能对照、27 项上游已合并贡献、技术能力和联系方式。路径规划实验更新于 2026-11-25。开源贡献统计截至 2026-11-05，覆盖 12 个上游开源项目。代表性贡献包括 ROS / rosdistro 依赖解析、Robotics Toolbox 轨迹计算与 SpatialMath 几何运算修复。
+这是一份中文在线简历与项目作品集，包括两篇论文、七项核心完整项目、机场实车测试、无人机自主作业、双臂魔方演示、规划性能对照、39 项上游已合并贡献、技术能力和联系方式。路径规划实验更新于 2026-11-25。开源贡献统计截至 2026-12-09，覆盖 14 个上游开源项目。代表性贡献包括 ROS / rosdistro 依赖校验与 Jazzy 控制器源码收录、Robotics Toolbox 轨迹计算与 SpatialMath 几何运算修复。
 
 ## 如何查看
 
@@ -49,7 +49,7 @@ npm run build
 - `app/publications.tsx`：论文题目、完整作者、角色、状态与链接。
 - `public/papers/`：期刊作者稿及首页。
 - `public/media/`：来自项目仓库与挑战杯材料的精选媒体。
-- `public/evidence/contributions-20261105.json`：27 项上游已合并 PR 的贡献详情。
+- `public/evidence/contributions-20261209.json`：39 项上游已合并 PR 的贡献详情。
 - `app/planner.ts` 保存十图静态规划的汇总指标。
 - `app/components/Benchmark.tsx` 提供耗时和内存的交互对照。
 - `app/resume/page.tsx`：适合打印的简历版。

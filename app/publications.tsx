@@ -1,5 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
-
 export const publications = [
   {
     id: 'sderi',
@@ -30,7 +28,7 @@ export const publications = [
     id: 'airport-path-planning',
     title: '通航机场动态环境下无人车路径规划方法',
     authors: 'YongQi Li，魏明珠（通讯作者），曾珍妮，张景茹，李辉，龚敏，董巾航',
-    status: '《系统工程与电子技术》· 已录用，待发表（预计 2026 年 11 月）',
+    status: '《系统工程与电子技术》· 已录用',
     role: '第一作者',
     summary:
       '融合改进 Hybrid A*、Reeds-Shepp 曲线、加入加加速度约束的 TEB 局部规划与 PID 跟踪校正，在 ROS move_base 框架下完成分层路径规划。Autolabor M2 实物实验中，相比 A* + TEB，避障成功率由 70% 提升至 90%，线速度标准差降低约 38%（每组 10 次实验）。',
@@ -46,45 +44,3 @@ export const publications = [
     ],
   },
 ];
-
-export function Publications() {
-  return (
-    <section
-      className="publication-section shell section"
-      id="publications"
-      aria-labelledby="publications-title"
-    >
-      <div className="section-heading">
-        <div>
-          <p className="kicker">RESEARCH / 研究成果</p>
-          <h2 id="publications-title">从导航方法到实车验证</h2>
-        </div>
-        <p>动态环境下的安全规划、轨迹平滑与分层导航。</p>
-      </div>
-      <div className="publication-grid">
-        {publications.map((publication) => (
-          <article className="publication-card" key={publication.id}>
-            <p className="publication-status">{publication.status}</p>
-            <p className="publication-role">{publication.role}</p>
-            <h3>{publication.title}</h3>
-            <p className="publication-authors">{publication.authors}</p>
-            <p className="publication-summary">{publication.summary}</p>
-            <div className="project-links">
-              {publication.links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {link.name}
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}

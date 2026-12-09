@@ -1,6 +1,3 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
 import { planner } from './planner';
 
 export const featuredProjects = [
@@ -82,40 +79,3 @@ export const featuredProjects = [
     tags: 'Isaac Sim · 双臂控制 · RTX 5090',
   },
 ];
-
-export default function FeaturedProjects() {
-  return (
-    <div className="featured-grid">
-      {featuredProjects.map((project, index) => (
-        <article className="featured-card" key={project.id}>
-          <Link className="featured-image" href={`/projects/#${project.id}`}>
-            <Image
-              unoptimized
-              src={project.image}
-              alt={project.alt}
-              width={960}
-              height={600}
-              loading="lazy"
-            />
-          </Link>
-          <div className="featured-copy">
-            <p className="kicker">
-              0{index + 1} / {project.category}
-            </p>
-            <h3>{project.name}</h3>
-            <p>{project.summary}</p>
-            <p className="project-tags">{project.tags}</p>
-            <div className="project-links">
-              <Link href={`/projects/#${project.id}`}>
-                图文与演示 <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-              {project.href && <a href={project.href} target="_blank" rel="noreferrer">
-                源码 <ArrowUpRight size={15} aria-hidden="true" />
-              </a>}
-            </div>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
-}

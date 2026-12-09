@@ -1,10 +1,106 @@
-export const updatedOn = '2026.11.25';
-export const contributionsAsOf = '2026.11.05';
-export const contributionArchive = '/evidence/contributions-20261105.json';
+export const updatedOn = '2026.12.09';
+export const contributionsAsOf = '2026.12.09';
+export const contributionArchive = '/evidence/contributions-20261209.json';
 export const github = 'https://github.com/Doribelove';
 export const email = 'doribelove@gmail.com';
 
 export const contributions = [
+  {
+    project: 'ROS / rosdistro',
+    number: 55228,
+    title: '修复 rosdep 空规则误查相邻依赖',
+    detail: '按 YAML 键的行号定位改为 null 的系统与版本规则，避免将未改动的相邻软件包送入校验。',
+    href: 'https://github.com/ros/rosdistro/pull/55228',
+    mergedAt: '2026-11-30T13:42:45Z',
+  },
+  {
+    project: 'PyData / Sparse',
+    number: 1034,
+    title: '校验稀疏数组广播的目标维数',
+    detail: '在广播前检查目标形状的维数，避免请求降维时返回错误形状。',
+    href: 'https://github.com/pydata/sparse/pull/1034',
+    mergedAt: '2026-11-18T12:02:15Z',
+  },
+  {
+    project: 'ROS / rosdistro',
+    number: 55324,
+    title: '将 IGO 控制器收录至 ROS 2 Jazzy 源码索引',
+    detail: '为阿克曼底盘的 Nav2 控制器 igo_nav2_controller 添加源码索引，指向项目的 ros2-jazzy 分支。',
+    href: 'https://github.com/ros/rosdistro/pull/55324',
+    mergedAt: '2026-11-16T10:21:53Z',
+  },
+  {
+    project: 'Minari',
+    number: 350,
+    title: '合并数据集时保留选定的回合',
+    detail: '按各输入数据集的回合索引复制数据，防止合并过滤或切分后的数据集时恢复已排除的回合。',
+    href: 'https://github.com/Farama-Foundation/Minari/pull/350',
+    mergedAt: '2026-11-13T13:24:54Z',
+  },
+  {
+    project: 'PyData / Sparse',
+    number: 962,
+    title: '支持稀疏布尔掩码索引',
+    detail: '为 COO 和 GCXS 数组实现稀疏布尔掩码取值，覆盖整形状掩码、标量与空掩码，并保留源数组的填充值。',
+    href: 'https://github.com/pydata/sparse/pull/962',
+    mergedAt: '2026-11-13T10:45:29Z',
+  },
+  {
+    project: 'Pillow',
+    number: 10416,
+    title: '补充 16 位灰度图像的转换示例',
+    detail: '在色彩转换教程中演示把 16 位无符号灰度值缩放至 8 位，避免高亮像素直接截断。',
+    href: 'https://github.com/python-pillow/Pillow/pull/10416',
+    mergedAt: '2026-11-11T02:12:20Z',
+  },
+  {
+    project: 'ROS / rosdistro',
+    number: 55230,
+    title: '新增 Robot Raconteur 系统依赖键',
+    detail: '为 C++ 开发库、配套库和 Python 绑定添加 rosdep 规则，支持 Ubuntu 和 Debian 原生软件包。',
+    href: 'https://github.com/ros/rosdistro/pull/55230',
+    mergedAt: '2026-11-11T01:48:57Z',
+  },
+  {
+    project: 'Gymnasium',
+    number: 1692,
+    title: '修复回合提前结束时的观测池化',
+    detail: '以最近两帧实际收到的观测做逐元素最大值池化，避免使用零值或上一回合残留的帧。',
+    href: 'https://github.com/Farama-Foundation/Gymnasium/pull/1692',
+    mergedAt: '2026-11-08T15:53:43Z',
+  },
+  {
+    project: 'ROS / rosdistro',
+    number: 55229,
+    title: '为 backoff 与 fasteners 选择原生系统包',
+    detail: '更新 Debian 和 Ubuntu 的默认 rosdep 规则，让新发行版直接使用系统包，并保留旧发行版所需的 backoff 安装方式。',
+    href: 'https://github.com/ros/rosdistro/pull/55229',
+    mergedAt: '2026-11-06T20:08:22Z',
+  },
+  {
+    project: 'ROS / rosdistro',
+    number: 55231,
+    title: '补全 RHEL 依赖包核验方法',
+    detail: '在贡献指南和提交模板中补充 AlmaLinux BaseOS 与 EPEL 二进制包的查询方法，按系统版本与架构核对依赖。',
+    href: 'https://github.com/ros/rosdistro/pull/55231',
+    mergedAt: '2026-11-06T14:30:45Z',
+  },
+  {
+    project: 'SpatialMath',
+    number: 273,
+    title: '修复三维直线交点坐标计算',
+    detail: '修正 Line3.intersects() 的结果形状，使两条相交直线返回三维交点坐标，并覆盖小尺度坐标情形。',
+    href: 'https://github.com/rai-opensource/spatialmath-python/pull/273',
+    mergedAt: '2026-11-05T19:06:20Z',
+  },
+  {
+    project: 'SpatialMath',
+    number: 270,
+    title: '修复未指定绘图范围时的维度处理',
+    detail: '使 expand_dims() 支持默认的空范围，恢复二维和三维图形的自动缩放，并验证显式范围与无效输入。',
+    href: 'https://github.com/rai-opensource/spatialmath-python/pull/270',
+    mergedAt: '2026-11-05T19:04:50Z',
+  },
   {
     project: 'ROS / rosdistro',
     number: 55197,
@@ -249,10 +345,11 @@ export const contributions = [
 
 export const representativeContributions = contributions.filter((item) =>
   [
-    'https://github.com/ros/rosdistro/pull/55197',
+    'https://github.com/ros/rosdistro/pull/55228',
+    'https://github.com/ros/rosdistro/pull/55324',
     'https://github.com/rai-opensource/spatialmath-python/pull/232',
     'https://github.com/petercorke/robotics-toolbox-python/pull/706',
-    'https://github.com/hgrecco/pint/pull/2422',
+    'https://github.com/pydata/sparse/pull/962',
     'https://github.com/pydata/sparse/pull/957',
     'https://github.com/github/spec-kit/pull/4726',
   ].includes(item.href),

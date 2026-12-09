@@ -1,0 +1,225 @@
+.canvas {
+  background: #f5f5f3;
+  color: #191919;
+  min-height: 100vh;
+  padding: 28px 24px 64px;
+}
+
+.toolbar, .paper {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.toolbar a, .toolbar button, .links a, .all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.toolbar button {
+  border-radius: 4px;
+  background: #202020;
+  color: white;
+  padding: 8px 14px;
+  min-height: 38px;
+}
+
+.paper {
+  background: #fff;
+  border: 1px solid #dededb;
+  padding: clamp(28px, 6.4vw, 72px);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.header {
+  text-align: center;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #3d3d3d;
+}
+
+.header h1 {
+  font: 500 clamp(46px, 6.5vw, 72px)/1.06 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.055em;
+}
+
+.header > p {
+  margin: 12px 0;
+  letter-spacing: .1em;
+  font-weight: 550;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px 18px;
+  color: #474747;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.paper a:focus-visible, .toolbar :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.paper a:hover, .toolbar a:hover { text-decoration: underline; }
+
+.overview, .section { margin-top: 28px; }
+
+.paper h2 {
+  margin-bottom: 12px;
+  font-size: 19px;
+  letter-spacing: .045em;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.section > h2, .sectionHead {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #bbb;
+}
+
+.projectList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 30px;
+}
+
+.project, .publication { min-width: 0; }
+.project h3, .publication h3 {
+  font-weight: 650;
+  font-size: 16px;
+  line-height: 1.43;
+  overflow-wrap: anywhere;
+}
+
+.context {
+  display: block;
+  color: #575757;
+  font-size: 12px;
+}
+
+.project .context { margin-top: 2px; }
+.project p, .publication p, .overview p, .stack dd { color: #353535; }
+
+.project p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.links {
+  display: flex;
+  gap: 5px 15px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.links a, .all {
+  text-decoration: underline;
+  text-decoration-color: #aaa;
+  text-underline-offset: 3px;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 5px 19px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.stack dt { font-weight: 600; }
+.stack dd { margin: 0; }
+
+.secondPage .projectList { grid-template-columns: 1fr; gap: 17px; }
+.secondPage .entryHead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.publication + .publication { margin-top: 16px; }
+.publication h3 { margin: 3px 0; }
+.publication p { font-size: 13px; }
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+}
+.sectionHead h2 { margin: 0; }
+.all { font-size: 12px; }
+
+.summary { font-size: 13px; margin-top: 8px; color: #444; }
+.contributions { list-style: none; padding: 0; margin: 9px 0; }
+.contributions li {
+  display: grid;
+  grid-template-columns: minmax(0, 33%) minmax(0, 1fr);
+  gap: 0 16px;
+  padding: 3px 0;
+  font-size: 13px;
+  align-items: baseline;
+}
+.contributions li > span { color: #545454; overflow-wrap: anywhere; }
+.contributions small { white-space: nowrap; color: #555; }
+.membership { margin-top: 12px; font-size: 12px; color: #555; }
+
+@media (max-width: 680px) {
+  .canvas { background: white; padding: 15px 18px 35px; }
+  .paper { border: 0; padding: 13px 0 0; }
+  .toolbar { margin-bottom: 16px; }
+  .toolbar button { font-size: 12px; }
+  .contact { gap: 4px 12px; }
+  .projectList { grid-template-columns: 1fr; gap: 20px; }
+  .secondPage .entryHead { display: block; }
+  .contributions li { display: block; margin-bottom: 7px; }
+  .contributions li > span { display: block; }
+  .stack { gap: 6px 12px; }
+}
+
+@media print {
+  .canvas, .paper {
+    background: white;
+    color: black;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    max-width: none;
+    min-height: 0;
+  }
+  .paper { font-size: 11pt; line-height: 1.54; }
+  .toolbar { display: none; }
+  .header { padding: 0 0 4mm; }
+  .header h1 { font-size: 32pt; }
+  .header > p { margin: 1.8mm 0; font-size: 11.5pt; }
+  .contact { font-size: 9pt; }
+  .overview, .section { margin-top: 5mm; }
+  .paper h2 { font-size: 13.5pt; margin-bottom: 2.6mm; break-after: avoid; }
+  .section > h2, .sectionHead { padding-bottom: 1mm; }
+  .projectList, .secondPage .projectList { display: block; }
+  .project + .project { margin-top: 4.6mm; }
+  .project, .publication, .contributions li { break-inside: avoid; }
+  .entryHead, .secondPage .entryHead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 3mm; }
+  .project h3, .publication h3 { font-size: 11.2pt; }
+  .context, .links, .all, .membership, .contact { font-size: 9pt; }
+  .project p, .stack, .publication p { font-size: 10.5pt; }
+  .project p, .project .context, .links { margin-top: .7mm; }
+  .links { gap: 0 3mm; }
+  .links svg, .all svg { width: 9px; height: 9px; }
+  .secondPage { break-before: page; margin-top: 0; }
+  .publication + .publication { margin-top: 3mm; }
+  .sectionHead h2 { margin: 0; }
+  .contributions li { display: grid; margin: 0; padding: .55mm 0; font-size: 9.2pt; }
+  .contributions { margin: 2mm 0; }
+  .summary { margin-top: 2mm; font-size: 10pt; }
+  .membership { margin-top: 1.8mm; }
+  .stack { gap: 1mm 4mm; }
+}
