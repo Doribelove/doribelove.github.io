@@ -27,6 +27,14 @@ type Project = {
 
 const robotics: Project[] = [
   {
+    id: 'bright',
+    title: 'BRIGHT 具亮计划 · 双臂折巾与积木分拣',
+    context: '黑客松团队项目 · WALL-X 双臂控制',
+    description: '双臂在真机上将方巾连续对折两次，再由右爪将方巾放入收纳框。',
+    result: '在混色积木中挑出两块红色积木放入黄碗，再将一块蓝色积木放入绿碗。',
+    links: [['实机演示', portfolio + '/projects/#bright'], ['源码', 'https://github.com/Doribelove/Bright-xr']],
+  },
+  {
     id: 'autolabor',
     title: '净途智行 · 机场无人清扫车',
     context: '地平线挑战杯 · 项目负责人 · J6M / Jetson AGX',

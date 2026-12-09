@@ -218,6 +218,7 @@
   .publication + .publication { margin-top: 3mm; }
   .sectionHead h2 { margin: 0; }
   .contributions li { display: grid; margin: 0; padding: .55mm 0; font-size: 9.2pt; }
+  .contributions small { font-size: 9pt; }
   .contributions { margin: 2mm 0; }
   .summary { margin-top: 2mm; font-size: 10pt; }
   .membership { margin-top: 1.8mm; }

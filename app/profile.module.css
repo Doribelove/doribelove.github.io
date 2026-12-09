@@ -124,6 +124,18 @@
   font-size: 13px;
   font-weight: 530;
 }
+.bright {
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 24px;
+}
+.brightHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
 .covers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,6 +1,18 @@
 import { planner } from './planner';
 
+export const brightProject = {
+  id: 'bright',
+  name: 'BRIGHT · 双臂真机操作',
+  category: '具亮计划黑客松',
+  image: '/media/bright-towel-fold-poster.jpg',
+  alt: 'BRIGHT 双臂机器人在操作台上折叠方巾',
+  summary: '在具亮计划黑客松中，团队用 WALL-X 控制双臂折叠并收纳方巾，按颜色分拣积木。',
+  href: 'https://github.com/Doribelove/Bright-xr',
+  tags: 'WALL-X · 双臂协作 · 视觉语言动作模型',
+};
+
 export const featuredProjects = [
+  brightProject,
   {
     id: 'layered-planner',
     name: '三层全局路径规划器',

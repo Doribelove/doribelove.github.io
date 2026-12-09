@@ -2,7 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, FileText, GitBranch, Mail } from 'lucide-react';
 import Benchmark from './components/Benchmark';
-import { featuredProjects } from './featured';
+import { brightProject, featuredProjects } from './featured';
+import BrightDemos from './bright-demos';
 import { publications } from './publications';
 import {
   contributions,
@@ -83,6 +84,18 @@ export default function Home() {
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
+            <article id={brightProject.id} className={styles.bright}>
+              <div className={styles.brightHeading}>
+                <h3 className={styles.projectTitle}>
+                  <Link href="/projects/#bright">{brightProject.name}</Link>
+                </h3>
+                <a href={brightProject.href} className={styles.more}>
+                  项目源码 <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+              <p className={styles.summary}>{brightProject.summary}</p>
+              <BrightDemos />
+            </article>
             <div className={styles.covers}>
               {featuredProjects
                 .filter((p) => highlights.includes(p.id))

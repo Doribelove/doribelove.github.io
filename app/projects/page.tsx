@@ -7,12 +7,14 @@ import AirportDemos from '../airport-demos';
 import CubeProject from '../cube-project';
 import DroneProject from '../drone-project';
 import EmbodiedProjects from '../embodied-projects';
+import BrightDemos from '../bright-demos';
+import { brightProject } from '../featured';
 import { planner } from '../planner';
 
 export const metadata: Metadata = {
   title: '核心完整项目与演示 · YongQi Li',
   description:
-    '机器人实机与仿真演示：机场清扫、车端任务解析、机械臂操作、双臂魔方复原、无人机抓取与分层导航。',
+    '机场清扫、BRIGHT 双臂折巾与积木分拣、车端任务解析、双臂魔方复原、无人机抓取与分层导航的实机与仿真演示。',
   alternates: { canonical: '/projects/' },
 };
 
@@ -62,6 +64,7 @@ export default function Projects() {
           ← YongQi Li
         </Link>
         <nav className="project-nav" aria-label="项目导航">
+          <a href="#bright">BRIGHT 双臂</a>
           <a href="#layered-planner">路径规划</a>
           <a href="#autolabor">挑战杯</a>
           <a href="#drone">无人机</a>
@@ -77,6 +80,20 @@ export default function Projects() {
           <h1>核心完整项目</h1>
           <p>查看机器人导航、清扫车、无人机、机械臂与多模态问答的项目成果、实机视频和仿真实验。</p>
         </div>
+
+        <section className="work-section" id={brightProject.id} aria-labelledby="bright-heading">
+          <div className="work-heading">
+            <h2 id="bright-heading">{brightProject.name}</h2>
+            <p>{brightProject.category} · WALL-X</p>
+          </div>
+          <p className="work-lead">
+            团队用同一台双臂机器人完成柔性方巾折叠和积木分拣。WALL-X 根据指令与机器人观测生成动作。折巾时同步记录主视角和双腕画面，用于回看抓取、翻边和松爪过程。
+          </p>
+          <BrightDemos />
+          <div className="project-links">
+            <a href={brightProject.href}>项目源码 ↗</a>
+          </div>
+        </section>
 
         <section className="work-section" id="layered-planner">
           <div className="work-heading">
