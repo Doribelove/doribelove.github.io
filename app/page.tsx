@@ -176,7 +176,7 @@ export default function Home() {
                 </div>
                 <div>
                   <h3>{paper.title}</h3>
-                  <p className={styles.authors}>{paper.authors}</p>
+                  {paper.authors && <p className={styles.authors}>{paper.authors}</p>}
                   <div className={styles.links}>
                     {paper.links.map((l) => (
                       <a href={l.href} key={l.href}>

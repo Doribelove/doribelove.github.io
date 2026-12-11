@@ -25,6 +25,13 @@ export const publications = [
     ],
   },
   {
+    id: 'icus-visual-inertial-odometry',
+    title: 'A Deep Feature-Based Visual-Inertial Odometry Method for Texture-Degraded Scenes',
+    status: 'IEEE 国际无人系统会议（ICUS 2026）',
+    role: '合著',
+    links: [{ name: '论文 DOI', href: 'https://doi.org/10.1109/ICUS70319.2026.11800892' }],
+  },
+  {
     id: 'airport-path-planning',
     title: '通航机场动态环境下无人车路径规划方法',
     authors: 'YongQi Li，魏明珠（通讯作者），曾珍妮，张景茹，李辉，龚敏，董巾航',

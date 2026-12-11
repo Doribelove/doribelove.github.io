@@ -147,7 +147,7 @@ export default function Resume() {
             <article key={paper.id} className={styles.publication}>
               <div className={styles.context}>{paper.role} · {paper.status}</div>
               <h3><a href={paper.links[0].href}>{paper.title}</a></h3>
-              <p>{paper.authors}</p>
+              {paper.authors && <p>{paper.authors}</p>}
               <div className={styles.links}>
                 {paper.links.map((link) => <a key={link.href} href={link.href}>{link.name} <ArrowUpRight size={12} aria-hidden="true" /></a>)}
               </div>
