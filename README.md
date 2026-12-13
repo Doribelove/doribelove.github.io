@@ -6,9 +6,10 @@
 - [项目图文与视频](https://doribelove.github.io/projects/)
 - [论文与作者稿下载](https://doribelove.github.io/#publications)
 - [GitHub 个人资料](https://github.com/Doribelove)
-- [三层全局路径规划器与地库路线](https://doribelove.github.io/projects/#layered-planner)
+- [Nav2 · 超大规模地图三层全局路径规划（＞20 万平方米）](https://doribelove.github.io/projects/#layered-planner)
+- [IGO · 阿克曼底盘控制](https://doribelove.github.io/projects/#igo) · [ROS 2 Jazzy 源码索引](https://index.ros.org/p/igo_nav2_controller/)
 
-这是一份中文在线简历与项目作品集，包括三篇论文、七项核心完整项目、机场与厂区清扫、无人机自主作业、双臂魔方复原，以及 BRIGHT 实机与 WALL-OSS-0.5 仿真演示、39 项上游已合并贡献、技术能力和联系方式。开源贡献统计截至 2026-12-09，覆盖 14 个上游开源项目。代表性贡献包括 ROS / rosdistro 依赖校验与 Jazzy 控制器源码收录、Robotics Toolbox 轨迹计算与 SpatialMath 几何运算修复。
+这是一份中文在线简历与项目作品集，包括三篇论文、八项核心完整项目、机场与厂区清扫、无人机自主作业、双臂魔方复原，以及 BRIGHT 实机与 WALL-OSS-0.5 仿真演示、39 项上游已合并贡献、技术能力和联系方式。开源贡献统计截至 2026-12-09，覆盖 14 个上游开源项目。代表性贡献包括 ROS / rosdistro 依赖校验与 Jazzy 控制器源码收录、Robotics Toolbox 轨迹计算与 SpatialMath 几何运算修复。
 
 ## 如何查看
 

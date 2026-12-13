@@ -8,12 +8,12 @@ import CubeProject from '../cube-project';
 import DroneProject from '../drone-project';
 import PiperProject, { WallSimulation } from '../embodied-projects';
 import BrightDemos from '../bright-demos';
-import { brightProject } from '../featured';
+import { airportAward, brightProject, igoProject, plannerTitle } from '../featured';
 
 export const metadata: Metadata = {
   title: '核心完整项目与演示 · YongQi Li',
   description:
-    'BRIGHT 双臂真机与仿真、净途智行无人清扫车、ROS 2 全局规划、无人机抓取、双臂魔方复原和机械臂电梯操作的源码与演示。',
+    'BRIGHT 双臂真机与仿真、净途智行无人清扫车、超大规模地图路径规划、IGO 阿克曼底盘控制、无人机抓取、双臂魔方复原和机械臂电梯操作的源码与演示。',
   alternates: { canonical: '/projects/' },
 };
 
@@ -64,6 +64,7 @@ export default function Projects() {
         <nav className="project-nav" aria-label="项目导航">
           <a href="#bright">BRIGHT 双臂</a>
           <a href="#layered-planner">路径规划</a>
+          <a href="#igo">IGO</a>
           <a href="#autolabor">净途智行</a>
           <a href="#drone">无人机</a>
           <a href="#cube">魔方</a>
@@ -79,12 +80,13 @@ export default function Projects() {
 
         <section className="work-section" id={brightProject.id} aria-labelledby="bright-heading">
           <div className="work-heading">
+            <span className="eyebrow">{brightProject.category}</span>
             <h2 id="bright-heading">{brightProject.name}</h2>
-            <p>具亮计划黑客松 · EX001 双臂 · WALL-X / WALL-OSS-0.5</p>
+            <p>EX001 双臂 · WALL-X / WALL-OSS-0.5</p>
           </div>
           <h3 className="demo-section-title">现场真机 · 折方巾、分积木</h3>
           <p className="work-lead">
-            在具亮计划黑客松上，我们用 WALL-X 根据任务指令与相机画面控制双臂。机器人夹住方巾两角，翻边对折后将方巾放入框中，也能从混色积木中挑出指定颜色，分别放入对应的碗。
+            我们用 WALL-X 根据任务指令与相机画面控制双臂。机器人夹住方巾两角，翻边对折后将方巾放入框中，也能从混色积木中挑出指定颜色，分别放入对应的碗。
           </p>
           <BrightDemos />
           <div className="project-links">
@@ -95,7 +97,7 @@ export default function Projects() {
 
         <section className="work-section" id="layered-planner">
           <div className="work-heading">
-            <h2>三层全局路径规划器</h2>
+            <h2>{plannerTitle}</h2>
             <p>ROS 2 / Nav2 · C++ / Python</p>
           </div>
           <p className="work-lead">
@@ -120,10 +122,24 @@ export default function Projects() {
           </div>
         </section>
 
+        <section className="work-section" id={igoProject.id}>
+          <div className="work-heading">
+            <span className="eyebrow">{igoProject.category}</span>
+            <h2>{igoProject.name}</h2>
+            <p>ROS 2 Jazzy · Nav2 · igo_nav2_controller</p>
+          </div>
+          <p className="work-lead">{igoProject.summary}</p>
+          <div className="project-links">
+            <a href={igoProject.index}>ROS Index ↗</a>
+            <a href={igoProject.href}>控制器源码 ↗</a>
+            <a href="https://github.com/ros/rosdistro/pull/55324">rosdistro 收录记录 ↗</a>
+          </div>
+        </section>
+
         <section className="work-section" id="autolabor">
           <div className="work-heading">
-            <span className="eyebrow">地平线挑战杯 · 项目负责人</span>
-            <h2>净途智行 · 国产无人清扫车系统</h2>
+            <span className="eyebrow">{airportAward} · 项目负责人</span>
+            <h2>净途智行 · 机场无人清扫车</h2>
             <p>J6M + Jetson AGX · ROS Noetic · 感知、规划与清扫执行</p>
           </div>
           <p className="work-lead">

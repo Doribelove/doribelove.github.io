@@ -1402,7 +1402,18 @@ a.text-link:hover,
   padding: 50px 0 65px;
   border-top: 1px solid var(--line);
 }
+.planner-scale {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--muted);
+}
+.work-heading .planner-scale {
+  font-size: 0.68em;
+}
 .work-heading h2 {
+  text-wrap: balance;
   margin: 12px 0;
   font-size: clamp(25px, 4vw, 35px);
 }

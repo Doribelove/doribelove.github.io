@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowUpRight, Download } from 'lucide-react';
 import PrintButton from '../components/PrintButton';
 import { contributionProjectCount, contributions, contributionsAsOf, email, github, representativeContributions, resumePdf } from '../content';
-import { brightProject } from '../featured';
+import { airportAward, brightProject, cubeAward, igoProject, plannerTitle } from '../featured';
 import { publications } from '../publications';
 import styles from './resume.module.css';
 
@@ -18,10 +19,10 @@ const mergedPulls =
 
 type Project = {
   id: string;
-  title: string;
+  title: ReactNode;
   context: string;
   description: string;
-  result: string;
+  result?: string;
   links?: [string, string][];
 };
 
@@ -29,33 +30,39 @@ const robotics: Project[] = [
   {
     id: brightProject.id,
     title: brightProject.name,
-    context: '具亮计划黑客松 · WALL-X / Isaac Sim',
-    description: '在具亮计划黑客松现场，团队用双臂将方巾折叠入框。分拣混色积木时，双臂将红色积木放入黄碗、蓝色积木放入绿碗。',
+    context: brightProject.category,
+    description: '团队用 WALL-X 驱动双臂折叠方巾并放入收纳框，将混放的红、蓝积木分别放入黄碗和绿碗。',
     result: brightProject.simulation.summary,
     links: [['实机演示', portfolio + '/projects/#bright'], ['实机源码', brightProject.href], ['仿真演示', portfolio + '/projects/#wall-x'], ['仿真源码', brightProject.simulation.href]],
   },
   {
     id: 'autolabor',
     title: '净途智行 · 机场无人清扫车',
-    context: '地平线挑战杯 · 项目负责人 · J6M / Jetson AGX',
-    description: '带队集成定位、异物识别与清扫机构。车端 Qwen 解析清扫指令，J6M 结合 FAST-LIO / GNSS 定位，使用条带覆盖规划、Hybrid A* 和 TEB 控制车辆转场与避障。',
-    result: '团队在机场机坪和滑行道验证异物回收与避障，在校园道路联调导航。在工业厂区、地下停车场与商场场景中演示沿通道清扫、转弯换行和区域覆盖。',
+    context: airportAward + ' · 项目负责人',
+    description: '带队在 J6M 和 Jetson AGX 上集成 FAST-LIO / GNSS 定位、异物识别与 Qwen 指令解析，结合条带覆盖规划、Hybrid A* 和 TEB 实现清扫、转场与避障。',
+    result: '在机坪与滑行道自主避障、回收异物，在校园道路联调导航，为厂区、地下车库和商场规划清扫路线。',
     links: [['机场实测', portfolio + '/projects/#autolabor-field'], ['场景演示', portfolio + '/projects/#autolabor-demos'], ['整车细节', portfolio + '/projects/#autolabor-hardware'], ['源码', 'https://github.com/Doribelove/autolabor-robot-nav/tree/robot_j6m_ws']],
   },
   {
     id: 'layered-planner',
-    title: '三层全局路径规划器',
+    title: plannerTitle,
     context: 'ROS 2 / Nav2 · C++ / Python',
     description: '根据道路拓扑与通行规则选取通道，搜索参考路径。通道受阻时，用增量 D* 更新路线。',
     result: '用三次 B 样条平滑路径，并结合车体尺寸、转弯曲率和 Nav2 代价地图校验路线能否通行。',
     links: [['规划演示', portfolio + '/projects/#layered-planner'], ['源码', 'https://github.com/Doribelove/pudu_robot_ws']],
   },
   {
+    id: igoProject.id,
+    title: igoProject.name,
+    context: igoProject.category,
+    description: igoProject.summary,
+    links: [['ROS Index', igoProject.index], ['控制器源码', igoProject.href]],
+  },
+  {
     id: 'cube',
     title: '双臂魔方机器人',
-    context: 'OpenCV · Two-Phase · ODrive / Arduino',
-    description: '用多视角相机识别魔方各面的颜色，将 Two-Phase 解法转换为双腕转动和夹爪换手动作，在真机上复原魔方。',
-    result: '获第七届中国高校智能机器人创意大赛国家级二等奖。',
+    context: cubeAward,
+    description: '用 OpenCV 识别四路相机采集的魔方色块，将 Two-Phase 解法转换为双腕转动和夹爪换手动作，通过 ODrive 与 Arduino 驱动双臂复原魔方。',
     links: [['源码', 'https://github.com/Doribelove/robot_mofang']],
   },
   {
@@ -96,7 +103,7 @@ function ProjectList({ items }: { items: Project[] }) {
             <span className={styles.context}>{item.context}</span>
           </div>
           <p>{item.description}</p>
-          <p>{item.result}</p>
+          {item.result && <p>{item.result}</p>}
           {item.links && (
             <div className={styles.links}>
               {item.links.map(([title, href]) => <a key={href} href={href}>{title} <ArrowUpRight size={12} aria-hidden="true" /></a>)}
@@ -146,10 +153,10 @@ export default function Resume() {
           {publications.map((paper) => (
             <article key={paper.id} className={styles.publication}>
               <div className={styles.context}>{paper.role} · {paper.status}</div>
-              <h3><a href={paper.links[0].href}>{paper.title}</a></h3>
+              <h3><a href={new URL(paper.links[0].href, portfolio).href}>{paper.title}</a></h3>
               {paper.authors && <p>{paper.authors}</p>}
               <div className={styles.links}>
-                {paper.links.map((link) => <a key={link.href} href={link.href}>{link.name} <ArrowUpRight size={12} aria-hidden="true" /></a>)}
+                {paper.links.map((link) => <a key={link.href} href={new URL(link.href, portfolio).href}>{link.name} <ArrowUpRight size={12} aria-hidden="true" /></a>)}
               </div>
             </article>
           ))}

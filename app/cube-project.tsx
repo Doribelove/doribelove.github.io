@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import { cubeAward } from './featured';
 import styles from './cube-project.module.css';
 
 const detailPhotos = [
@@ -19,6 +20,7 @@ export default function CubeProject() {
   return (
     <section className="work-section" id="cube">
       <div className="work-heading">
+        <span className="eyebrow">{cubeAward}</span>
         <h2>魔方机器人 · 双臂视觉复原</h2>
         <p>Python / OpenCV · Two-Phase · ODrive / Arduino</p>
       </div>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Download, FileText, GitBranch, Mail } from 'lucide-react';
-import { brightProject, featuredProjects } from './featured';
+import { brightProject, featuredProjects, igoProject } from './featured';
 import BrightDemos from './bright-demos';
 import { publications } from './publications';
 import {
@@ -19,7 +19,7 @@ import {
 import styles from './profile.module.css';
 
 const highlights = ['autolabor', 'cube'];
-const projectOrder = ['piper', 'layered-planner', 'drone', 'huawei'];
+const projectOrder = ['piper', 'layered-planner', igoProject.id, 'drone', 'huawei'];
 const sectionTitle = (title: string, english: string) => (
   <h2 className={styles.heading}>
     {title}
@@ -89,6 +89,7 @@ export default function Home() {
               </Link>
             </div>
             <article id={brightProject.id} className={styles.bright}>
+              <div className={styles.caption}>{brightProject.category}</div>
               <div className={styles.brightHeading}>
                 <h3 className={styles.projectTitle}>
                   <Link href="/projects/#bright">{brightProject.name}</Link>
@@ -113,6 +114,7 @@ export default function Home() {
             </article>
             <div className={styles.covers}>
               {featuredProjects
+                .filter((p) => 'image' in p)
                 .filter((p) => highlights.includes(p.id))
                 .map((p) => (
                   <article key={p.id}>
@@ -155,7 +157,10 @@ export default function Home() {
                     href={'/projects/#' + id}
                     className={styles.projectRow}
                   >
-                    <span>{p.name}</span>
+                    <span>
+                      {p.name}
+                      {id === igoProject.id && <span className={styles.indexNote}>{p.category}</span>}
+                    </span>
                     <small>{p.summary}</small>
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>

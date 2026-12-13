@@ -206,7 +206,17 @@
 .contribution:last-child {
   border-bottom: 1px solid var(--rule);
 }
-.projectRow span,
+.projectRow > span {
+  text-wrap: balance;
+}
+.indexNote {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--soft);
+}
+.projectRow > span,
 .contribution span {
   font-size: 15px;
   font-weight: 570;
