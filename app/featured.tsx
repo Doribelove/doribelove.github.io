@@ -38,12 +38,12 @@ export const featuredProjects = [
     id: 'layered-planner',
     name: plannerTitle,
     category: '移动机器人导航',
-    image: '/media/planner-garage-route.png',
-    alt: '全局规划器在合成地库通道中生成的路径',
+    image: '/media/planner-garage-b-routes.png',
+    alt: '双区模拟地库的 20 条全局路径，两条斜向通道各承担 5 组跨区任务',
     summary:
-      '我按道路拓扑选择通道，用增量 D* 更新受阻路线，再用三次 B 样条平滑路径并校验转弯约束。',
+      '我用拓扑选路、增量 D* 搜索和 B 样条优化生成可行路径。在双区模拟地库中，20 组任务连续三轮全部精确通过。',
     href: 'https://github.com/Doribelove/pudu_robot_ws',
-    tags: 'ROS 2 / Nav2 · 增量 D* · 三次 B 样条',
+    tags: 'ROS 2 / Nav2 · 增量 D* · B 样条与 SQP',
   },
   igoProject,
   {

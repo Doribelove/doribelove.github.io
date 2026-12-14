@@ -18,7 +18,8 @@ export const metadata: Metadata = {
 };
 
 const photoSizes: Record<string, [number, number]> = {
-  '/media/planner-garage-route.png': [645, 800],
+  '/media/planner-garage-b-routes.png': [1488, 472],
+  '/media/planner-garage-b-19.png': [1488, 472],
   '/media/autolabor-airport-field.jpg': [1600, 900],
   '/media/autolabor-airport-vehicle.jpg': [1600, 900],
   '/media/huawei-http-log.png': [1400, 1160],
@@ -101,24 +102,41 @@ export default function Projects() {
             <p>ROS 2 / Nav2 · C++ / Python</p>
           </div>
           <p className="work-lead">
-            规划器先根据道路拓扑和通行规则选择走廊，在走廊内搜索参考路径。通行条件变化时，增量 D* 更新参考路径。
-            最后一层以三次 B 样条优化整条路线，并结合车体尺寸、转弯曲率、交通规则和 Nav2 代价地图校验结果。
+            我将全局规划分成三层。第一层按道路拓扑或自由空间粗图选通道，第二层用增量 D* 搜索二维参考线，
+            第三层用三次 B 样条和信赖域 SQP 优化整条路径，再检查车体扫掠、转弯曲率和 Nav2 代价地图。
           </p>
+          <h3>双区模拟地库 · 20 组起终位姿</h3>
+          <p className="work-lead">
+            这次用约 4.01 万平方米的静态栅格地图复测。两个停车区错位布置，设有 195 辆停放车辆、246 根立柱和两条斜向通道。
+            每区各选 5 组区内任务，另选 10 组跨区任务。每组独立规划三轮，三轮导出的轨迹一致。
+          </p>
+          <div className="work-stats" aria-label="双区模拟地库静态首规结果">
+            <div><strong>60 / 60</strong><span>精确通过</span></div>
+            <div><strong>0.692 s</strong><span>请求耗时中位数</span></div>
+            <div><strong>1.015 s</strong><span>请求耗时 P95</span></div>
+          </div>
+          <Photo
+            src="/media/planner-garage-b-routes.png"
+            alt="错位双区模拟地库的二十条路径，蓝线与橙线穿过两条不同的斜向通道"
+            caption="蓝色和橙色各为 5 条跨区路径，绿色和紫色为区内路径。空心圆为起点，实心圆为终点。计时包含地图同步和终验，排除地图加载与服务启动。"
+          />
           <div className="work-gallery">
             <Photo
-              src="/media/planner-garage-route.png"
-              alt="合成地库地图，绿色规划路径沿通道连接蓝色起点和红色终点"
-              caption="合成地库的规划输出。蓝色为起点，红色为终点，绿色为规划路径。"
+              src="/media/planner-garage-b-19.png"
+              alt="第 19 组新旧路线对比，蓝线走上通道，橙线走下通道"
+              caption="第 19 组。蓝线为当前路径，橙线为早期方案。两条路线的起终位姿相同。"
             />
             <div className="work-text-card">
-              <h3>从通道选择到可行路径</h3>
-              <p>蓝点和红点给出导航任务的起终点。在地库通道内，栅格搜索给出参考线，曲线优化再结合车身轮廓和转向约束处理拐弯。最终路径在 Nav2 代价地图上接受校验。</p>
+              <h3>换一条通道，能少走多远？</h3>
+              <p>第 19 组改走上通道，路径从 302.01 米缩短至 296.15 米。第 13 组则多走了 15.82 米，差异在生成参考线时就已出现。交互图可逐条对照通道、参考线和最终路径。</p>
             </div>
           </div>
           <div className="project-links">
+            <a href="https://doribelove.github.io/garage-b/">交互查看 20 条路径 ↗</a>
+            <a href="https://doribelove.github.io/garage-b/garage-b.pdf">地库实验报告 PDF ↗</a>
+            <a href="https://github.com/Doribelove/pudu_robot_ws/tree/main/examples/p6_garage_b">模拟地图与复核脚本 ↗</a>
             <a href="https://github.com/Doribelove/pudu_robot_ws">规划器源码 ↗</a>
-            <a href="https://github.com/Doribelove/pudu_robot_ws/tree/main/examples/3ydl3_garage_b">合成地库路线与可运行示例 ↗</a>
-            <a href="https://github.com/Doribelove/pudu_robot_ws/blob/main/3YDL3-V13-P6-delivery/report/RESULTS.md">分层实验报告 ↗</a>
+            <a href="https://github.com/Doribelove/pudu_robot_ws/blob/main/3YDL3-V13-P6-delivery/report/RESULTS.md">十图回归与分层实验 ↗</a>
           </div>
         </section>
 

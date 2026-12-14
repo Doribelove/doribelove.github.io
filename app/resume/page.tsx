@@ -47,9 +47,9 @@ const robotics: Project[] = [
     id: 'layered-planner',
     title: plannerTitle,
     context: 'ROS 2 / Nav2 · C++ / Python',
-    description: '根据道路拓扑与通行规则选取通道，搜索参考路径。通道受阻时，用增量 D* 更新路线。',
-    result: '用三次 B 样条平滑路径，并结合车体尺寸、转弯曲率和 Nav2 代价地图校验路线能否通行。',
-    links: [['规划演示', portfolio + '/projects/#layered-planner'], ['源码', 'https://github.com/Doribelove/pudu_robot_ws']],
+    description: '用拓扑图选通道、增量 D* 搜索参考线，以三次 B 样条和 SQP 优化整条路径，校验车体与转弯曲率。',
+    result: '在约 4 万平方米的双区模拟地库复测 20 组任务，三轮 60/60 精确通过，耗时中位数 0.692 秒。',
+    links: [['路径对照', portfolio + '/garage-b/'], ['实验报告', portfolio + '/garage-b/garage-b.pdf'], ['源码与地图', 'https://github.com/Doribelove/pudu_robot_ws/tree/main/examples/p6_garage_b']],
   },
   {
     id: igoProject.id,

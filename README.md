@@ -7,6 +7,7 @@
 - [论文与作者稿下载](https://doribelove.github.io/#publications)
 - [GitHub 个人资料](https://github.com/Doribelove)
 - [Nav2 · 超大规模地图三层全局路径规划（＞20 万平方米）](https://doribelove.github.io/projects/#layered-planner)
+- [双区模拟地库 · 20 组路径对照](https://doribelove.github.io/garage-b/) · [实验报告 PDF](https://doribelove.github.io/garage-b/garage-b.pdf) · [地图与复核脚本](https://github.com/Doribelove/pudu_robot_ws/tree/main/examples/p6_garage_b)
 - [IGO · 阿克曼底盘控制](https://doribelove.github.io/projects/#igo) · [ROS 2 Jazzy 源码索引](https://index.ros.org/p/igo_nav2_controller/)
 
 这是一份中文在线简历与项目作品集，包括三篇论文、八项核心完整项目、机场与厂区清扫、无人机自主作业、双臂魔方复原，以及 BRIGHT 实机与 WALL-OSS-0.5 仿真演示、39 项上游已合并贡献、技术能力和联系方式。开源贡献统计截至 2026-12-09，覆盖 14 个上游开源项目。代表性贡献包括 ROS / rosdistro 依赖校验与 Jazzy 控制器源码收录、Robotics Toolbox 轨迹计算与 SpatialMath 几何运算修复。
@@ -39,6 +40,8 @@ npm run build
 网站以静态文件输出到 `dist/client`。推送到 `main` 后，`.github/workflows/deploy-pages.yml` 自动构建并部署至 GitHub Pages。
 
 ## 内容维护
+
+- `public/garage-b/` 与规划器仓库 `examples/p6_garage_b/report/` 同步。双区静态模拟图包含 20 组位姿，三轮精确通过 60/60，耗时中位数 0.692 s，P95 为 1.015 s。
 
 - `app/content.ts`：联系方式、已合并贡献和技术能力。
 - `app/page.tsx`：主页项目简介、代表作品和开源贡献。

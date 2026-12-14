@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* The standalone report has inline styles and embeds the full trajectory dataset. */
+@source not '../public/garage-b';
 
 :root {
   color-scheme: light;
