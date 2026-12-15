@@ -105,6 +105,17 @@ export default function Projects() {
             我将全局规划分成三层。第一层按道路拓扑或自由空间粗图选通道，第二层用增量 D* 搜索二维参考线，
             第三层用三次 B 样条和信赖域 SQP 优化整条路径，再检查车体扫掠、转弯曲率和 Nav2 代价地图。
           </p>
+          <h3 className="demo-section-title" id="p6-video">P6 · 三层全局规划演示 · 19 秒</h3>
+          <figure className="work-video">
+            <video controls playsInline preload="none" poster="/media/p6-planner-poster.jpg" aria-labelledby="p6-video" style={{ aspectRatio: "16 / 9" }}>
+              <source src="/media/p6-planner.mp4" type="video/mp4" />
+              <track kind="captions" src="/media/p6-planner-zh.vtt" srcLang="zh" label="中文画面说明" />
+            </video>
+            <figcaption>
+              跟随模拟地库 B 的第 19 组任务，看三层规划器如何生成一条 296.15 米的跨区路径。片尾汇总三张地图上 40 组任务的三轮静态规划结果。
+              <a href="/media/p6-planner.mp4" download>下载视频 ↗</a>
+            </figcaption>
+          </figure>
           <h3>双区模拟地库 · 20 组起终位姿</h3>
           <p className="work-lead">
             这次用约 4.01 万平方米的静态栅格地图复测。两个停车区错位布置，设有 195 辆停放车辆、246 根立柱和两条斜向通道。
@@ -147,6 +158,17 @@ export default function Projects() {
             <p>ROS 2 Jazzy · Nav2 · igo_nav2_controller</p>
           </div>
           <p className="work-lead">{igoProject.summary}</p>
+          <h3 className="demo-section-title" id="igo-video">IGO · 连续绕障与窄门通行 · 48 秒</h3>
+          <figure className="work-video">
+            <video controls playsInline preload="none" poster="/media/igo-slalom-poster.jpg" aria-labelledby="igo-video" style={{ aspectRatio: "16 / 9" }}>
+              <source src="/media/igo-slalom.mp4" type="video/mp4" />
+              <track kind="captions" src="/media/igo-slalom-zh.vtt" srcLang="zh" label="中文画面说明" />
+            </video>
+            <figcaption>
+              用 ROS 2 Jazzy 分支的 IGO 控制内核做闭环仿真。车辆绕过三个交错货箱，左转 90° 后穿过 1.60 米宽的窄门，全程行驶 25.94 米。
+              <a href="/media/igo-slalom.mp4" download>下载视频 ↗</a>
+            </figcaption>
+          </figure>
           <div className="project-links">
             <a href={igoProject.index}>ROS Index ↗</a>
             <a href={igoProject.href}>控制器源码 ↗</a>
