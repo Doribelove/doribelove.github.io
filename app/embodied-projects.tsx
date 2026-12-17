@@ -1,11 +1,11 @@
 import Image from 'next/image';
-import { brightProject } from './featured';
+import { brightProject, piperProject } from './featured';
 
 export default function PiperProject() {
   return (
-    <section className="work-section" id="piper" aria-labelledby="piper-title">
+    <section className="work-section" id={piperProject.id} aria-labelledby="piper-title">
       <div className="work-heading" id="embodied">
-        <h2 id="piper-title">PiPER 六轴机械臂按电梯按钮</h2>
+        <h2 id="piper-title">{piperProject.name}</h2>
         <p>ROS 2 · 视觉语言动作模型 · Gazebo / MuJoCo</p>
       </div>
       <p className="work-lead">

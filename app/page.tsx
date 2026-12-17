@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Download, FileText, GitBranch, Mail } from 'lucide-react';
-import { brightProject, featuredProjects, igoProject } from './featured';
+import { droneHonors, featuredProjects } from './featured';
 import BrightDemos from './bright-demos';
 import { publications } from './publications';
 import {
@@ -18,14 +18,94 @@ import {
 } from './content';
 import styles from './profile.module.css';
 
-const highlights = ['autolabor', 'cube'];
-const projectOrder = ['piper', 'layered-planner', igoProject.id, 'drone', 'huawei'];
 const sectionTitle = (title: string, english: string) => (
   <h2 className={styles.heading}>
     {title}
     <span lang="en">{english}</span>
   </h2>
 );
+
+function SelectedProject({ project }: { project: (typeof featuredProjects)[number] }) {
+  if (project.id === 'bright') {
+    return (
+      <article id={project.id} className={styles.bright}>
+        <div className={styles.caption}>{project.category}</div>
+        <div className={styles.brightHeading}>
+          <h3 className={styles.projectTitle}>
+            <Link href="/projects/#bright">{project.name}</Link>
+          </h3>
+          <a href={project.href} className={styles.more}>
+            实机源码 <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+        <p className={styles.summary}>{project.summary}</p>
+        <BrightDemos />
+        <div className={styles.simulation}>
+          <p className={styles.summary}>{project.simulation.summary}</p>
+          <div className={styles.links}>
+            <Link href="/projects/#wall-x">
+              USB 插接仿真 <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <a href={project.simulation.href}>
+              仿真源码 <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  const href = '/projects/#' + project.id;
+  if (project.id === 'autolabor' || project.id === 'cube') {
+    return (
+      <article className={styles.coverStory}>
+        <Link href={href} className={styles.cover}>
+          <Image
+            unoptimized
+            src={project.image}
+            alt={project.alt}
+            width={960}
+            height={540}
+            sizes="(max-width: 700px) 100vw, 50vw"
+          />
+        </Link>
+        <div>
+          <div className={styles.caption}>{project.category}</div>
+          <h3 className={styles.projectTitle}><Link href={href}>{project.name}</Link></h3>
+          <p className={styles.summary}>{project.summary}</p>
+          <div className={styles.links}>
+            <Link href={project.id === 'autolabor' ? '/projects/#autolabor-field' : '/projects/#cube-tests'}>
+              实机演示 <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <a href={project.href}>
+              源代码 <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <Link
+      id={project.id === 'layered-planner' ? 'experiments' : undefined}
+      href={href}
+      className={styles.projectRow}
+    >
+      <span>
+        {project.name}
+        {project.id === 'drone' && droneHonors.map((honor) => (
+          <span key={honor} className={styles.indexNote}>{honor}</span>
+        ))}
+        {(project.id === 'igo' || project.id === 'huawei') && (
+          <span className={styles.indexNote}>{project.category}</span>
+        )}
+      </span>
+      <small>{project.summary}</small>
+      <ArrowRight size={16} aria-hidden="true" />
+    </Link>
+  );
+}
 
 export default function Home() {
   return (
@@ -88,85 +168,9 @@ export default function Home() {
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
-            <article id={brightProject.id} className={styles.bright}>
-              <div className={styles.caption}>{brightProject.category}</div>
-              <div className={styles.brightHeading}>
-                <h3 className={styles.projectTitle}>
-                  <Link href="/projects/#bright">{brightProject.name}</Link>
-                </h3>
-                <a href={brightProject.href} className={styles.more}>
-                  实机源码 <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </div>
-              <p className={styles.summary}>{brightProject.summary}</p>
-              <BrightDemos />
-              <div className={styles.simulation}>
-                <p className={styles.summary}>{brightProject.simulation.summary}</p>
-                <div className={styles.links}>
-                  <Link href="/projects/#wall-x">
-                    USB 插接仿真 <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
-                  <a href={brightProject.simulation.href}>
-                    仿真源码 <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </article>
-            <div className={styles.covers}>
-              {featuredProjects
-                .filter((p) => 'image' in p)
-                .filter((p) => highlights.includes(p.id))
-                .map((p) => (
-                  <article key={p.id}>
-                    <Link href={'/projects/#' + p.id} className={styles.cover}>
-                      <Image
-                        unoptimized
-                        src={p.image}
-                        alt={p.alt}
-                        width={960}
-                        height={540}
-                        sizes="(max-width: 700px) 100vw, 50vw"
-                      />
-                    </Link>
-                    <div className={styles.caption}>{p.category}</div>
-                    <h3 className={styles.projectTitle}>
-                      <Link href={'/projects/#' + p.id}>{p.name}</Link>
-                    </h3>
-                    <p className={styles.summary}>{p.summary}</p>
-                    <div className={styles.links}>
-                      <Link href={'/projects/#' + p.id}>
-                        实机演示 <ArrowRight size={14} aria-hidden="true" />
-                      </Link>
-                      {p.href && (
-                        <a href={p.href}>
-                          源代码 <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-                  </article>
-                ))}
-            </div>
-            <div className={styles.catalog}>
-              {projectOrder.map((id) => {
-                const p = featuredProjects.find((project) => project.id === id);
-                if (!p) return null;
-                return (
-                  <Link
-                    key={id}
-                    id={id === 'layered-planner' ? 'experiments' : undefined}
-                    href={'/projects/#' + id}
-                    className={styles.projectRow}
-                  >
-                    <span>
-                      {p.name}
-                      {id === igoProject.id && <span className={styles.indexNote}>{p.category}</span>}
-                    </span>
-                    <small>{p.summary}</small>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                );
-              })}
-            </div>
+            {featuredProjects.map((project) => (
+              <SelectedProject project={project} key={project.id} />
+            ))}
           </section>
 
           <section id="publications" className={styles.section}>

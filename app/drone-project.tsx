@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { droneProject } from './featured';
 import GripperViews from './drone-gripper-views';
 import styles from './drone-project.module.css';
 
@@ -78,16 +79,20 @@ function GripperStudy() {
 
 export default function DroneProject() {
   return (
-    <section className="work-section" id="drone" aria-labelledby="drone-title">
+    <section className="work-section" id={droneProject.id} aria-labelledby="drone-title">
       <div className="work-heading">
-        <h2 id="drone-title">多旋翼无人机 · 自主导航与视觉抓取</h2>
+        <span
+          className="eyebrow"
+          title="2024 年第四届四川省大学生未来飞行器挑战赛实践类一等奖（队长） · 电子科技大学“科研育人”翱翔计划优秀 A 结项（副队长）"
+        >
+          {droneProject.category}
+        </span>
+        <h2 id="drone-title">{droneProject.name}</h2>
         <p>PX4 / MAVROS / ROS · NVIDIA Jetson · EGO-Planner / YOLOv8 / 视觉伺服</p>
       </div>
       <p className="work-lead">
         自研四旋翼飞行平台，连接机载感知、轨迹规划与末端执行机构，
         完成障碍环境下的自主导航、柱面 QR 码识别、目标靠近、机械抓取与定点投放。
-        获 2024 年第四届四川省大学生未来飞行器挑战赛实践类一等奖，
-        并完成电子科技大学“科研育人”翱翔计划优秀 A 结题。
       </p>
       <nav className="project-links" aria-label="无人机项目内容">
         <a href="#drone-field">室内试飞 ↓</a>
@@ -150,7 +155,7 @@ export default function DroneProject() {
       <div className="work-gallery">
         <div className="work-text-card">
           <h3>平台设计与系统集成</h3>
-          <p><strong>飞行平台项目副队长 · 2022.04–2024.09</strong></p>
+          <p><strong>翱翔计划副队长 · 2022.04–2024.09</strong></p>
           <p>
             主导机架结构、动力套件与电池方案设计，完成装配、调试和试飞。
             基于 PX4 完成电控集成与参数调优，通过 MAVROS 连接飞控与 Jetson，
@@ -159,7 +164,7 @@ export default function DroneProject() {
         </div>
         <div className="work-text-card">
           <h3>自主规划与视觉抓取</h3>
-          <p><strong>自主抓取项目队长 · 2024.08–2024.10</strong></p>
+          <p><strong>四川省未来飞行器大赛队长 · 2024.08–2024.10</strong></p>
           <p>
             修改并部署 EGO-Planner，结合 YOLOv8 目标检测完成在线轨迹规划。
             通过视觉伺服引导无人机识别柱面 QR 码并靠近目标，

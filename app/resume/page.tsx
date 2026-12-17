@@ -1,10 +1,9 @@
-import type { ReactNode } from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowUpRight, Download } from 'lucide-react';
 import PrintButton from '../components/PrintButton';
 import { contributionProjectCount, contributions, contributionsAsOf, email, github, representativeContributions, resumePdf } from '../content';
-import { airportAward, brightProject, cubeAward, igoProject, plannerTitle } from '../featured';
+import { brightProject, featuredProjects, igoProject, type ProjectId } from '../featured';
 import { publications } from '../publications';
 import styles from './resume.module.css';
 
@@ -17,83 +16,63 @@ const portfolio = 'https://doribelove.github.io';
 const mergedPulls =
   'https://github.com/search?q=is%3Apr+is%3Amerged+author%3ADoribelove+-user%3ADoribelove&type=pullrequests';
 
-type Project = {
-  id: string;
-  title: ReactNode;
-  context: string;
+type ProjectDetail = {
+  context?: string;
   description: string;
   result?: string;
-  links?: [string, string][];
+  links: [string, string][];
 };
 
-const robotics: Project[] = [
-  {
-    id: brightProject.id,
-    title: brightProject.name,
-    context: brightProject.category,
-    description: '团队用 WALL-X 驱动双臂折叠方巾并放入收纳框，将混放的红、蓝积木分别放入黄碗和绿碗。',
-    result: brightProject.simulation.summary,
-    links: [['实机演示', portfolio + '/projects/#bright'], ['实机源码', brightProject.href], ['仿真演示', portfolio + '/projects/#wall-x'], ['仿真源码', brightProject.simulation.href]],
-  },
-  {
-    id: 'autolabor',
-    title: '净途智行 · 机场无人清扫车',
-    context: airportAward + ' · 项目负责人',
+const projectDetails: Record<ProjectId, ProjectDetail> = {
+  autolabor: {
     description: '带队在 J6M 和 Jetson AGX 上集成 FAST-LIO / GNSS 定位、异物识别与 Qwen 指令解析，结合条带覆盖规划、Hybrid A* 和 TEB 实现清扫、转场与避障。',
     result: '在机坪与滑行道自主避障、回收异物，在校园道路联调导航，为厂区、地下车库和商场规划清扫路线。',
     links: [['机场实测', portfolio + '/projects/#autolabor-field'], ['场景演示', portfolio + '/projects/#autolabor-demos'], ['整车细节', portfolio + '/projects/#autolabor-hardware'], ['源码', 'https://github.com/Doribelove/autolabor-robot-nav/tree/robot_j6m_ws']],
   },
-  {
-    id: 'layered-planner',
-    title: plannerTitle,
+  bright: {
+    description: '团队用 WALL-X 驱动双臂折叠方巾并放入收纳框，将混放的红、蓝积木分别放入黄碗和绿碗。',
+    result: brightProject.simulation.summary,
+    links: [['实机演示', portfolio + '/projects/#bright'], ['实机源码', brightProject.href], ['仿真演示', portfolio + '/projects/#wall-x'], ['仿真源码', brightProject.simulation.href]],
+  },
+  igo: {
+    description: igoProject.summary,
+    links: [['绕障视频', portfolio + '/projects/#igo-video'], ['ROS Index', igoProject.index], ['控制器源码', igoProject.href]],
+  },
+  cube: {
+    description: '用 OpenCV 识别四路相机采集的魔方色块，将 Two-Phase 解法转换为双腕转动和夹爪换手动作，通过 ODrive 与 Arduino 驱动双臂复原魔方。',
+    links: [['实机复原', portfolio + '/projects/#cube-tests'], ['源码', 'https://github.com/Doribelove/robot_mofang']],
+  },
+  'layered-planner': {
     context: 'ROS 2 / Nav2 · C++ / Python',
     description: '用拓扑图选通道、增量 D* 搜索参考线，以三次 B 样条和 SQP 优化整条路径，校验车体与转弯曲率。',
     result: '在约 4 万平方米的双区模拟地库复测 20 组任务，三轮 60/60 精确通过，耗时中位数 0.692 秒。',
-    links: [['路径对照', portfolio + '/garage-b/'], ['实验报告', portfolio + '/garage-b/garage-b.pdf'], ['源码与地图', 'https://github.com/Doribelove/pudu_robot_ws/tree/main/examples/p6_garage_b']],
+    links: [['规划视频', portfolio + '/projects/#p6-video'], ['路径对照', portfolio + '/garage-b/'], ['实验报告', portfolio + '/garage-b/garage-b.pdf'], ['源码与地图', 'https://github.com/Doribelove/pudu_robot_ws/tree/main/examples/p6_garage_b']],
   },
-  {
-    id: igoProject.id,
-    title: igoProject.name,
-    context: igoProject.category,
-    description: igoProject.summary,
-    links: [['ROS Index', igoProject.index], ['控制器源码', igoProject.href]],
+  drone: {
+    description: '2022–2024 年，主导机体结构、动力与供电设计，集成 PX4、MAVROS 和 Jetson。修改 EGO-Planner，结合 YOLOv8 与视觉伺服实现自主导航、柱面 QR 识别、抓取和投放。',
+    links: [['试飞', portfolio + '/projects/#drone-field'], ['导航仿真', portfolio + '/projects/#drone-simulation'], ['夹爪模型', portfolio + '/projects/#drone-gripper']],
   },
-  {
-    id: 'cube',
-    title: '双臂魔方机器人',
-    context: cubeAward,
-    description: '用 OpenCV 识别四路相机采集的魔方色块，将 Two-Phase 解法转换为双腕转动和夹爪换手动作，通过 ODrive 与 Arduino 驱动双臂复原魔方。',
-    links: [['源码', 'https://github.com/Doribelove/robot_mofang']],
+  huawei: {
+    description: '开发“不二鸟”多模态问答系统，用 BGE-M3 检索 PDF 文本、表格和图像中的证据，经 BGE reranker 重排后，由 Qwen3-VL-8B 生成带原文出处的回答。',
+    result: '开放 HTTP 查询接口，公开检索服务源码与问答案例，完成华为 AI+ 致远班课程。',
+    links: [['实车回放', portfolio + '/projects/#huawei-vehicle'], ['源码', 'https://github.com/Doribelove/huawei-storage-cup-mrag']],
   },
-  {
-    id: 'drone',
-    title: '多旋翼飞行平台与视觉抓取',
-    context: '平台副队长 / 抓取项目队长 · 2022–2024',
-    description: '主导机体结构、动力与供电设计，集成 PX4、MAVROS 和 Jetson。修改 EGO-Planner，结合 YOLOv8 与视觉伺服实现自主导航、柱面 QR 识别、抓取和投放。',
-    result: '获四川省未来飞行器挑战赛实践类一等奖，入选“翱翔计划”并以优秀 A 结题。',
-  },
-];
-
-const embodied: Project[] = [
-  {
-    id: 'piper',
-    title: 'PiPER 六轴机械臂 · 电梯按钮操作',
+  piper: {
     context: 'ROS 2 · 端侧 VLA',
     description: '以主相机、腕部相机和关节反馈作为输入，在机器人端侧部署视觉语言动作模型。',
     result: '机械臂在候梯厅按下呼梯键、点亮指示灯，再在轿厢内调整末端姿态按下楼层键。',
     links: [['源码', 'https://github.com/Doribelove/robot_arm-main']],
   },
-  {
-    id: 'huawei',
-    title: '不二鸟 · 华为存储杯多模态检索问答',
-    context: 'Qwen3-VL-8B · BGE-M3',
-    description: '为 PDF 文本、表格与图像建立混合检索与重排流程，支持按原文定位证据并通过 HTTP 查询。',
-    result: '公开检索服务源码与带原文出处的问答案例。获华为 AI+ 致远班二等奖并完成课程结业。',
-    links: [['源码', 'https://github.com/Doribelove/huawei-storage-cup-mrag']],
-  },
-];
+};
 
-function ProjectList({ items }: { items: Project[] }) {
+const projects = featuredProjects.map(({ id, name, category }) => ({
+  ...projectDetails[id],
+  id,
+  title: name,
+  context: projectDetails[id].context ?? category,
+}));
+
+function ProjectList({ items }: { items: typeof projects }) {
   return (
     <div className={styles.projectList}>
       {items.map((item) => (
@@ -104,11 +83,9 @@ function ProjectList({ items }: { items: Project[] }) {
           </div>
           <p>{item.description}</p>
           {item.result && <p>{item.result}</p>}
-          {item.links && (
-            <div className={styles.links}>
-              {item.links.map(([title, href]) => <a key={href} href={href}>{title} <ArrowUpRight size={12} aria-hidden="true" /></a>)}
-            </div>
-          )}
+          <div className={styles.links}>
+            {item.links.map(([title, href]) => <a key={href} href={href}>{title} <ArrowUpRight size={12} aria-hidden="true" /></a>)}
+          </div>
         </article>
       ))}
     </div>
@@ -140,12 +117,12 @@ export default function Resume() {
         </section>
         <section className={styles.section}>
           <h2>核心完整项目</h2>
-          <ProjectList items={robotics} />
+          <ProjectList items={projects.slice(0, 6)} />
         </section>
 
         <section className={`${styles.section} ${styles.secondPage}`}>
-          <h2>具身操作与多模态检索</h2>
-          <ProjectList items={embodied} />
+          <h2>核心完整项目（续）</h2>
+          <ProjectList items={projects.slice(6)} />
         </section>
 
         <section className={styles.section}>

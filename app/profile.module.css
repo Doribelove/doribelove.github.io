@@ -125,9 +125,8 @@
   font-weight: 530;
 }
 .bright {
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 24px;
+  border-top: 1px solid var(--rule);
+  padding: 24px 0;
 }
 .brightHeading {
   display: flex;
@@ -139,10 +138,16 @@
 .simulation {
   margin-top: 20px;
 }
-.covers {
+.coverStory {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
   gap: 26px;
+  padding-bottom: 26px;
+}
+.projectRow + .coverStory {
+  border-top: 1px solid var(--rule);
+  padding-top: 26px;
 }
 .cover {
   display: block;
@@ -159,7 +164,6 @@
   object-position: center;
 }
 .caption {
-  margin-top: 14px;
   color: var(--soft);
   font-size: 12px;
   letter-spacing: 0.025em;
@@ -187,9 +191,6 @@
 .links a {
   min-height: 29px;
   width: fit-content;
-}
-.catalog {
-  margin-top: 26px;
 }
 .projectRow,
 .contribution {
@@ -330,18 +331,15 @@
   .desktopBreak {
     display: none;
   }
-  .covers,
+  .coverStory,
   .paper {
     grid-template-columns: minmax(0, 1fr);
   }
-  .covers {
-    gap: 26px;
+  .coverStory {
+    gap: 12px;
   }
   .cover img {
     aspect-ratio: 1.9;
-  }
-  .caption {
-    margin-top: 10px;
   }
   .sectionTop {
     padding: 13px 0 16px;
