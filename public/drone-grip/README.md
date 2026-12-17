@@ -21,18 +21,18 @@
 
 [STEP 装配](https://doribelove.github.io/drone-grip/gripper.step) 和 [GLB 彩色模型](https://doribelove.github.io/drone-grip/gripper.glb) 均为张开姿态。STEP 使用毫米，GLB 使用米、Y 轴向上。STL 用于 GitHub 三维预览。
 
-## 参考实拍
+## 抓取动作参考
 
 | [![夹空与重新对准](attempts.jpg)](https://doribelove.github.io/drone-grip/attempts.mp4) | [![抓起玩偶并投放](transfer.jpg)](https://doribelove.github.io/drone-grip/transfer.mp4) |
 | :--- | :--- |
 | [多次对准与夹空 · 24 秒](https://doribelove.github.io/drone-grip/attempts.mp4) | [抓取与投放 · 32 秒](https://doribelove.github.io/drone-grip/transfer.mp4) |
 | 观察夹爪合拢和升起时玩偶的位置。 | 约第 25 秒玩偶离开桌面，随后被移至蓝色收纳篮上方释放。 |
 
-视频和封面节选、裁剪自 Johnathan Tucker 等人（Stanford University、Physical Intelligence）的 [AirVLA](https://airvla.github.io/) [原始演示](https://airvla.github.io/video/tasks/comp_success.mp4)，起点分别约为 02:11 和 02:43.5。片段附中文画面说明，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。
+[素材许可](CREDITS.md)
 
 ## 尺寸与建模
 
-电机中心距 260 × 190 mm、三叶桨直径 180 mm、机架板厚 3 mm 取自 [ModalAI Starling 2 Max 规格表](https://docs.modalai.com/starling-2-max-datasheet/)。按实拍与 [AirVLA 论文图 2](https://arxiv.org/abs/2603.25038) 的比例估算夹爪和安装件尺寸。模型中两舵机转轴相距 60 mm，转轴至指尖长 117 mm，接触垫厚 4 mm。
+电机中心距 260 × 190 mm、三叶桨直径 180 mm、机架板厚 3 mm 取自 [ModalAI Starling 2 Max 规格表](https://docs.modalai.com/starling-2-max-datasheet/)。按实拍与[论文图 2](https://arxiv.org/abs/2603.25038) 的比例估算夹爪和安装件尺寸。模型中两舵机转轴相距 60 mm，转轴至指尖长 117 mm，接触垫厚 4 mm。
 
 [建模脚本](build.py) 可调整轴距、夹指长度、垫厚和开合角度。在空目录放入脚本，用 Python 3.12 运行下列命令。
 

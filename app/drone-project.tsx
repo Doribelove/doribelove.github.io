@@ -28,7 +28,7 @@ function GripperStudy() {
         <div className={styles.notes}>
           <h4>四旋翼与机腹夹爪</h4>
           <p>
-            参考 AirVLA 实拍重建四旋翼与双舵机夹爪。左右舵机各带动一片宽夹指，模型中两指尖的间距从张开时的 106 mm 收至约 4 mm。
+            左右舵机各驱动一片宽夹指。模型张开时，两指尖相距约 106 mm，合拢后间距约 4 mm。
           </p>
           <p>
             电机中心距 260 × 190 mm，三叶桨直径 180 mm，取自{' '}
@@ -47,7 +47,14 @@ function GripperStudy() {
           </div>
         </div>
       </div>
-      <h4>AirVLA · 抓取参考实拍</h4>
+      <div className={styles.clipHeading}>
+        <h4>抓取动作参考</h4>
+        <a
+          href="https://github.com/Doribelove/doribelove.github.io/blob/main/public/drone-grip/CREDITS.md"
+          target="_blank"
+          rel="noreferrer"
+        >素材许可 ↗</a>
+      </div>
       <div className={`work-gallery ${styles.clips}`}>
         {graspClips.map(({ file, width, height, title, caption }) => (
           <figure className="work-video" key={file}>
@@ -58,7 +65,7 @@ function GripperStudy() {
               width={width}
               height={height}
               poster={`/drone-grip/${file}.jpg`}
-              aria-label={`AirVLA 参考实拍 · ${title}`}
+              aria-label={`抓取动作参考 · ${title}`}
             >
               <source src={`/drone-grip/${file}.mp4`} type="video/mp4" />
               <track kind="captions" src={`/drone-grip/${file}.vtt`} srcLang="zh" label="中文画面说明" />
@@ -72,11 +79,6 @@ function GripperStudy() {
           </figure>
         ))}
       </div>
-      <p className={styles.credit}>
-        两段视频均节选、裁剪自 Johnathan Tucker 等人（斯坦福大学、Physical Intelligence）的{' '}
-        <a href="https://airvla.github.io/" target="_blank" rel="noreferrer">AirVLA</a>{' '}
-        <a href="https://airvla.github.io/video/tasks/comp_success.mp4" target="_blank" rel="noreferrer">原始演示</a>，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> 分享。
-      </p>
     </section>
   );
 }
