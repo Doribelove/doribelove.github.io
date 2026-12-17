@@ -1,5 +1,85 @@
 import Image from 'next/image';
+import GripperViews from './drone-gripper-views';
 import styles from './drone-project.module.css';
+
+const graspClips = [
+  {
+    file: 'attempts',
+    width: 640,
+    height: 480,
+    title: '对准与夹空',
+    caption: '夹爪多次在玩偶上方合拢，升起时玩偶仍在桌面。',
+  },
+  {
+    file: 'transfer',
+    width: 896,
+    height: 672,
+    title: '抓取与投放',
+    caption: '约第 25 秒，夹爪提起企鹅玩偶，随后将它放入蓝色收纳篮。',
+  },
+];
+
+function GripperStudy() {
+  return (
+    <section id="drone-gripper" className={styles.gripper} aria-labelledby="gripper-title">
+      <h3 id="gripper-title" className="demo-section-title">双舵机夹爪 · 空中抓取结构复建</h3>
+      <div className={styles.assembly}>
+        <GripperViews />
+        <div className={styles.notes}>
+          <h4>四旋翼与机腹夹爪</h4>
+          <p>
+            参考 AirVLA 实拍重建四旋翼与双舵机夹爪。左右舵机各带动一片宽夹指，模型中两指尖的间距从张开时的 106 mm 收至约 4 mm。
+          </p>
+          <p>
+            电机中心距 260 × 190 mm，三叶桨直径 180 mm，取自{' '}
+            <a href="https://docs.modalai.com/starling-2-max-datasheet/" target="_blank" rel="noreferrer">Starling 2 Max 规格表</a>。
+            夹爪尺寸按画面比例估算。
+          </p>
+          <a className={styles.package} href="/drone-grip/gripper-solidworks.zip" download>
+            <span>SolidWorks 2026<small>张开与合拢装配体 · 配套零件</small></span>
+            <span className="mono">ZIP ↓</span>
+          </a>
+          <div className={styles.files}>
+            <a href="https://github.com/Doribelove/doribelove.github.io/blob/main/public/drone-grip/gripper.stl" target="_blank" rel="noreferrer">3D 旋转 ↗</a>
+            <a href="/drone-grip/gripper.step" download>STEP ↓</a>
+            <a href="/drone-grip/gripper.glb" download>GLB ↓</a>
+            <a href="https://github.com/Doribelove/doribelove.github.io/tree/main/public/drone-grip" target="_blank" rel="noreferrer">设计说明 ↗</a>
+          </div>
+        </div>
+      </div>
+      <h4>AirVLA · 抓取参考实拍</h4>
+      <div className={`work-gallery ${styles.clips}`}>
+        {graspClips.map(({ file, width, height, title, caption }) => (
+          <figure className="work-video" key={file}>
+            <video
+              controls
+              playsInline
+              preload="none"
+              width={width}
+              height={height}
+              poster={`/drone-grip/${file}.jpg`}
+              aria-label={`AirVLA 参考实拍 · ${title}`}
+            >
+              <source src={`/drone-grip/${file}.mp4`} type="video/mp4" />
+              <track kind="captions" src={`/drone-grip/${file}.vtt`} srcLang="zh" label="中文画面说明" />
+              <a href={`/drone-grip/${file}.mp4`}>打开{title}视频</a>
+            </video>
+            <figcaption>
+              <strong>{title}</strong>
+              <a href={`/drone-grip/${file}.mp4`} download aria-label={`下载${title}视频`}>下载视频 ↓</a>
+              <p>{caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className={styles.credit}>
+        两段视频均节选、裁剪自 Johnathan Tucker 等人（斯坦福大学、Physical Intelligence）的{' '}
+        <a href="https://airvla.github.io/" target="_blank" rel="noreferrer">AirVLA</a>{' '}
+        <a href="https://airvla.github.io/video/tasks/comp_success.mp4" target="_blank" rel="noreferrer">原始演示</a>，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> 分享。
+      </p>
+    </section>
+  );
+}
 
 export default function DroneProject() {
   return (
@@ -14,6 +94,11 @@ export default function DroneProject() {
         获 2024 年第四届四川省大学生未来飞行器挑战赛实践类一等奖，
         并完成电子科技大学“科研育人”翱翔计划优秀 A 结题。
       </p>
+      <nav className="project-links" aria-label="无人机项目内容">
+        <a href="#drone-field">室内试飞 ↓</a>
+        <a href="#drone-gripper">双舵机夹爪与模型 ↓</a>
+        <a href="#drone-simulation">导航仿真 ↓</a>
+      </nav>
       <h3 className="demo-section-title">实物平台</h3>
       <figure className="work-photo">
         <Image
@@ -99,6 +184,7 @@ export default function DroneProject() {
           <a href="/media/drone-indoor-visual-flight.mp4" download>下载视频 ↗</a>
         </figcaption>
       </figure>
+      <GripperStudy />
       <h3 className="demo-section-title" id="drone-simulation">视觉导航仿真</h3>
       <p className="work-lead">
         在 ROS / RflySim 中组织视觉导航任务，根据前视相机与深度信息计算门框中心航点，
