@@ -47,14 +47,7 @@ function GripperStudy() {
           </div>
         </div>
       </div>
-      <div className={styles.clipHeading}>
-        <h4>抓取动作参考</h4>
-        <a
-          href="https://github.com/Doribelove/doribelove.github.io/blob/main/public/drone-grip/CREDITS.md"
-          target="_blank"
-          rel="noreferrer"
-        >素材许可 ↗</a>
-      </div>
+      <h4>无人机视觉抓取实拍</h4>
       <div className={`work-gallery ${styles.clips}`}>
         {graspClips.map(({ file, width, height, title, caption }) => (
           <figure className="work-video" key={file}>
@@ -65,7 +58,7 @@ function GripperStudy() {
               width={width}
               height={height}
               poster={`/drone-grip/${file}.jpg`}
-              aria-label={`抓取动作参考 · ${title}`}
+              aria-label={`无人机视觉抓取实拍 · ${title}`}
             >
               <source src={`/drone-grip/${file}.mp4`} type="video/mp4" />
               <track kind="captions" src={`/drone-grip/${file}.vtt`} srcLang="zh" label="中文画面说明" />

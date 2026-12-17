@@ -100,7 +100,6 @@
   text-underline-offset: 3px;
 }
 
-.clipHeading,
 .package,
 .files {
   display: flex;
@@ -162,16 +161,6 @@
 
 .clips p {
   font-size: 13px;
-}
-
-.clipHeading a {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.clipHeading a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 @media (max-width: 800px) {

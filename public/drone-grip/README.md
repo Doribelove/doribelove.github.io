@@ -21,7 +21,7 @@
 
 [STEP 装配](https://doribelove.github.io/drone-grip/gripper.step) 和 [GLB 彩色模型](https://doribelove.github.io/drone-grip/gripper.glb) 均为张开姿态。STEP 使用毫米，GLB 使用米、Y 轴向上。STL 用于 GitHub 三维预览。
 
-## 抓取动作参考
+## 无人机视觉抓取实拍
 
 | [![夹空与重新对准](attempts.jpg)](https://doribelove.github.io/drone-grip/attempts.mp4) | [![抓起玩偶并投放](transfer.jpg)](https://doribelove.github.io/drone-grip/transfer.mp4) |
 | :--- | :--- |
